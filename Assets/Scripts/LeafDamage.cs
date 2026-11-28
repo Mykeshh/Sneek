@@ -7,12 +7,18 @@ public class LeafDamage : MonoBehaviour
     [Header("Reference")]
     public SpriteRenderer leafVisual;
 
+    [Header("Maska kousnuti")]
+    public Texture2D biteMaskTexture;
+
+    [Tooltip("Sirka a vyska kousnuti ve svetovych jednotkach.")]
+    public float biteMaskWorldSize = 0.7f;
+
+    [Range(0, 255)]
+    public int biteMaskAlphaThreshold = 10;
+
     [Header("Opravny sliz")]
     public Sprite slimeSprite;
     public float repairRadius = 0.45f;
-
-    [Header("Kousani")]
-    public float biteRadius = 0.35f;
 
     [Header("Stinovani okraju der")]
     [Range(1, 8)]
@@ -35,9 +41,13 @@ public class LeafDamage : MonoBehaviour
     private Color32[] pixels;
     private Color32[] basePixels;
     private Color32[] slimePixels;
+    private Color32[] biteMaskPixels;
 
     private int slimeTextureWidth;
     private Rect slimeRect;
+
+    private int biteMaskWidth;
+    private int biteMaskHeight;
 
     private bool[] originalPixels;
     private bool[] safePixels;
@@ -71,6 +81,25 @@ public class LeafDamage : MonoBehaviour
             enabled = false;
             return;
         }
+
+        // Nacteni PNG masky kousnuti.
+        if (biteMaskTexture == null)
+        {
+            Debug.LogError("LeafDamage: Prirad Bite Mask Texture v Inspectoru!");
+            enabled = false;
+            return;
+        }
+
+        if (!biteMaskTexture.isReadable)
+        {
+            Debug.LogError("LeafDamage: U Bite Mask Texture zapni Read/Write!");
+            enabled = false;
+            return;
+        }
+
+        biteMaskPixels = biteMaskTexture.GetPixels32();
+        biteMaskWidth = biteMaskTexture.width;
+        biteMaskHeight = biteMaskTexture.height;
 
         if (slimeSprite != null)
         {
@@ -306,7 +335,9 @@ public class LeafDamage : MonoBehaviour
 
     public bool Bite(Vector2 worldPosition)
     {
-        if (damageTexture == null || leafVisual == null)
+        if (damageTexture == null ||
+            leafVisual == null ||
+            biteMaskPixels == null)
             return false;
 
         Transform visual = leafVisual.transform;
@@ -334,11 +365,13 @@ public class LeafDamage : MonoBehaviour
             0.0001f, Mathf.Abs(visual.lossyScale.y)
         );
 
+        float halfSize = biteMaskWorldSize * 0.5f;
+
         float radiusX =
-            biteRadius * damagePixelsPerUnit / scaleX;
+            halfSize * damagePixelsPerUnit / scaleX;
 
         float radiusY =
-            biteRadius * damagePixelsPerUnit / scaleY;
+            halfSize * damagePixelsPerUnit / scaleY;
 
         int minX = Mathf.Max(
             0, Mathf.FloorToInt(centerX - radiusX)
@@ -356,8 +389,6 @@ public class LeafDamage : MonoBehaviour
             height - 1, Mathf.CeilToInt(centerY + radiusY)
         );
 
-        float radiusSquared = biteRadius * biteRadius;
-
         bool changed = false;
 
         for (int y = minY; y <= maxY; y++)
@@ -366,10 +397,17 @@ public class LeafDamage : MonoBehaviour
                 bounds.min.y + (y + 0.5f) / damagePixelsPerUnit;
 
             float dy = (pixelY - localPosition.y) * scaleY;
-            float dySquared = dy * dy;
 
-            if (dySquared > radiusSquared)
+            if (Mathf.Abs(dy) > halfSize)
                 continue;
+
+            float v = dy / biteMaskWorldSize + 0.5f;
+
+            int maskY = Mathf.Clamp(
+                Mathf.FloorToInt(v * biteMaskHeight),
+                0,
+                biteMaskHeight - 1
+            );
 
             int row = y * width;
 
@@ -385,7 +423,23 @@ public class LeafDamage : MonoBehaviour
 
                 float dx = (pixelX - localPosition.x) * scaleX;
 
-                if (dx * dx + dySquared > radiusSquared)
+                if (Mathf.Abs(dx) > halfSize)
+                    continue;
+
+                float u = dx / biteMaskWorldSize + 0.5f;
+
+                int maskX = Mathf.Clamp(
+                    Mathf.FloorToInt(u * biteMaskWidth),
+                    0,
+                    biteMaskWidth - 1
+                );
+
+                Color32 maskPixel =
+                    biteMaskPixels[maskY * biteMaskWidth + maskX];
+
+                // Pouzivame pouze pruhlednost PNG.
+                // Barva masky se ve hre nikdy nevykresluje.
+                if (maskPixel.a <= biteMaskAlphaThreshold)
                     continue;
 
                 Color32 pixel = pixels[index];
@@ -481,11 +535,9 @@ public class LeafDamage : MonoBehaviour
             {
                 int index = row + x;
 
-                // Sliz pokladame pouze do puvodniho obrysu listu.
                 if (!originalPixels[index])
                     continue;
 
-                // Na stejnem miste uz sliz je.
                 if (slimeMask[index])
                     continue;
 
