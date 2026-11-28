@@ -1,6 +1,7 @@
 
 
 
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,6 +13,14 @@ public class SnakeMovement : MonoBehaviour
 
     [Header("Controls")]
     public bool useWASD = true;
+
+    [Header("Eating")]
+    public KeyCode biteKey = KeyCode.G;
+    public float eatingSpeedMultiplier = 0.65f;
+    public float biteInterval = 0.08f;
+    public LeafDamage leafDamage;
+
+    private float biteTimer = 0f;
 
     [Header("Body")]
     public Transform[] bodyParts;
@@ -30,6 +39,9 @@ public class SnakeMovement : MonoBehaviour
 
     void Start()
     {
+        if (leafDamage == null)
+            leafDamage = FindFirstObjectByType<LeafDamage>();
+
         path.Add(transform.position);
 
         for (int i = 1; i <= 200; i++)
@@ -47,7 +59,6 @@ public class SnakeMovement : MonoBehaviour
         RecordPosition();
         UpdateBody();
     }
-
 
     void MoveHead()
     {
@@ -84,30 +95,59 @@ public class SnakeMovement : MonoBehaviour
             );
 
             float radians = newAngle * Mathf.Deg2Rad;
+
             moveDirection = new Vector2(
                 Mathf.Cos(radians),
                 Mathf.Sin(radians)
             );
         }
 
+        // Kousání
+        bool isBiting = Input.GetKey(biteKey);
+
+        float currentSpeed = isBiting
+            ? speed * eatingSpeedMultiplier
+            : speed;
+
+        if (isBiting && leafDamage != null)
+        {
+            biteTimer -= Time.deltaTime;
+
+            if (biteTimer <= 0f)
+            {
+                leafDamage.Bite(transform.position);
+                biteTimer = biteInterval;
+            }
+        }
+        else
+        {
+            biteTimer = 0f;
+        }
+
+        // Odrážení
         knockbackVelocity = Vector2.MoveTowards(
             knockbackVelocity,
             Vector2.zero,
             knockbackDecay * Time.deltaTime
         );
 
-        Vector2 totalMovement = moveDirection * speed + knockbackVelocity;
+        Vector2 totalMovement =
+            moveDirection * currentSpeed + knockbackVelocity;
 
-        transform.position += (Vector3)(totalMovement * Time.deltaTime);
+        transform.position +=
+            (Vector3)(totalMovement * Time.deltaTime);
 
         transform.rotation = Quaternion.Euler(
-            0f, 0f,
+            0f,
+            0f,
             Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg
         );
     }
 
-
-    public void ApplyKnockback(Vector2 direction, float force, float duration)
+    public void ApplyKnockback(
+        Vector2 direction,
+        float force,
+        float duration)
     {
         if (direction.sqrMagnitude < 0.0001f)
             return;
@@ -118,7 +158,6 @@ public class SnakeMovement : MonoBehaviour
 
         knockbackDecay = force / Mathf.Max(duration, 0.01f);
     }
-
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -154,7 +193,6 @@ public class SnakeMovement : MonoBehaviour
             knockbackDuration
         );
     }
-
 
     void RecordPosition()
     {
