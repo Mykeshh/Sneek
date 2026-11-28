@@ -1,5 +1,6 @@
 
 
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,26 +10,32 @@ public class SnakeMovement : MonoBehaviour
     public float speed = 5f;
     public float rotationSpeed = 360f;
 
+    [Header("Controls")]
+    public bool useWASD = true;
+
     [Header("Body")]
     public Transform[] bodyParts;
     public float bodySpacing = 0.5f;
     public float recordStep = 0.05f;
 
-    private List<Vector3> path = new List<Vector3>();
+    [Header("Collision Knockback")]
+    public float knockbackForce = 8f;
+    public float knockbackDuration = 0.35f;
 
+    private List<Vector3> path = new List<Vector3>();
     private Vector2 moveDirection = Vector2.right;
+
+    private Vector2 knockbackVelocity = Vector2.zero;
+    private float knockbackDecay = 0f;
 
     void Start()
     {
         path.Add(transform.position);
 
-        // Poèáteèní trajektorie za hlavou
         for (int i = 1; i <= 200; i++)
         {
-            path.Add(
-                transform.position -
-                (Vector3)moveDirection * (recordStep * i)
-            );
+            path.Add(transform.position -
+                (Vector3)moveDirection * (recordStep * i));
         }
 
         UpdateBody();
@@ -41,22 +48,29 @@ public class SnakeMovement : MonoBehaviour
         UpdateBody();
     }
 
+
     void MoveHead()
     {
-        Vector3 mouse = Camera.main.ScreenToWorldPoint(
-            Input.mousePosition
-        );
+        Vector2 input = Vector2.zero;
 
-        mouse.z = 0f;
-
-        Vector2 direction = mouse - transform.position;
-
-        if (direction.magnitude > 0.05f)
+        if (useWASD)
         {
-            float targetAngle = Mathf.Atan2(
-                direction.y,
-                direction.x
-            ) * Mathf.Rad2Deg;
+            if (Input.GetKey(KeyCode.W)) input.y = 1;
+            if (Input.GetKey(KeyCode.S)) input.y = -1;
+            if (Input.GetKey(KeyCode.A)) input.x = -1;
+            if (Input.GetKey(KeyCode.D)) input.x = 1;
+        }
+        else
+        {
+            if (Input.GetKey(KeyCode.UpArrow)) input.y = 1;
+            if (Input.GetKey(KeyCode.DownArrow)) input.y = -1;
+            if (Input.GetKey(KeyCode.LeftArrow)) input.x = -1;
+            if (Input.GetKey(KeyCode.RightArrow)) input.x = 1;
+        }
+
+        if (input.sqrMagnitude > 0.01f)
+        {
+            float targetAngle = Mathf.Atan2(input.y, input.x) * Mathf.Rad2Deg;
 
             float currentAngle = Mathf.Atan2(
                 moveDirection.y,
@@ -70,28 +84,81 @@ public class SnakeMovement : MonoBehaviour
             );
 
             float radians = newAngle * Mathf.Deg2Rad;
-
             moveDirection = new Vector2(
                 Mathf.Cos(radians),
                 Mathf.Sin(radians)
             );
         }
 
-        transform.position +=
-            (Vector3)(moveDirection * speed * Time.deltaTime);
+        knockbackVelocity = Vector2.MoveTowards(
+            knockbackVelocity,
+            Vector2.zero,
+            knockbackDecay * Time.deltaTime
+        );
+
+        Vector2 totalMovement = moveDirection * speed + knockbackVelocity;
+
+        transform.position += (Vector3)(totalMovement * Time.deltaTime);
 
         transform.rotation = Quaternion.Euler(
-            0f,
-            0f,
-            Mathf.Atan2(moveDirection.y, moveDirection.x)
-            * Mathf.Rad2Deg
+            0f, 0f,
+            Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg
         );
     }
 
+
+    public void ApplyKnockback(Vector2 direction, float force, float duration)
+    {
+        if (direction.sqrMagnitude < 0.0001f)
+            return;
+
+        direction.Normalize();
+
+        knockbackVelocity = direction * force;
+
+        knockbackDecay = force / Mathf.Max(duration, 0.01f);
+    }
+
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        SnakeOwner otherOwner = other.GetComponentInParent<SnakeOwner>();
+        SnakeOwner myOwner = GetComponentInParent<SnakeOwner>();
+
+        Debug.Log("NARAZIL JSEM DO: " + other.name);
+
+        if (otherOwner == null || myOwner == null)
+        {
+            Debug.Log("Chybi SnakeOwner!");
+            return;
+        }
+
+        if (otherOwner == myOwner)
+            return;
+
+        if (other.transform == otherOwner.head)
+        {
+            Debug.Log("Narazil jsem do hlavy!");
+            return;
+        }
+
+        Debug.Log("NARAZIL JSEM DO TELA SOUPERe!");
+
+        Vector2 pushDirection =
+            (Vector2)other.transform.position -
+            (Vector2)transform.position;
+
+        otherOwner.ApplyKnockback(
+            pushDirection,
+            knockbackForce,
+            knockbackDuration
+        );
+    }
+
+
     void RecordPosition()
     {
-        if (Vector3.Distance(transform.position, path[0])
-            >= recordStep)
+        if (Vector3.Distance(transform.position, path[0]) >= recordStep)
         {
             path.Insert(0, transform.position);
 
@@ -100,12 +167,7 @@ public class SnakeMovement : MonoBehaviour
             ) + 10;
 
             if (path.Count > maxPoints)
-            {
-                path.RemoveRange(
-                    maxPoints,
-                    path.Count - maxPoints
-                );
-            }
+                path.RemoveRange(maxPoints, path.Count - maxPoints);
         }
     }
 
@@ -116,8 +178,7 @@ public class SnakeMovement : MonoBehaviour
 
         for (int i = 0; i < path.Count; i++)
         {
-            float segmentDistance =
-                Vector3.Distance(previous, path[i]);
+            float segmentDistance = Vector3.Distance(previous, path[i]);
 
             if (traveled + segmentDistance >= distance)
             {
@@ -146,11 +207,8 @@ public class SnakeMovement : MonoBehaviour
         {
             float distance = bodySpacing * (i + 1);
 
-            // Pozice èlánku
-            bodyParts[i].position =
-                GetPositionBehind(distance);
+            bodyParts[i].position = GetPositionBehind(distance);
 
-            // Smìr natoèení èlánku
             Vector3 direction =
                 GetPositionBehind(distance - 0.1f) -
                 GetPositionBehind(distance + 0.1f);
@@ -162,8 +220,11 @@ public class SnakeMovement : MonoBehaviour
                     direction.x
                 ) * Mathf.Rad2Deg;
 
-                bodyParts[i].rotation =
-                    Quaternion.Euler(0f, 0f, angle);
+                bodyParts[i].rotation = Quaternion.Euler(
+                    0f,
+                    0f,
+                    angle
+                );
             }
         }
     }
