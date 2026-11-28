@@ -7,6 +7,10 @@ public class LeafDamage : MonoBehaviour
     [Header("Reference")]
     public SpriteRenderer leafVisual;
 
+    [Header("Opravny sliz")]
+    public Sprite slimeSprite;
+    public float repairRadius = 0.45f;
+
     [Header("Kousani")]
     public float biteRadius = 0.35f;
 
@@ -22,6 +26,11 @@ public class LeafDamage : MonoBehaviour
     private Sprite damagedSprite;
 
     private Color32[] pixels;
+    private Color32[] slimePixels;
+
+    private int slimeTextureWidth;
+    private Rect slimeRect;
+
     private bool[] originalPixels;
     private bool[] safePixels;
     private bool[] visited;
@@ -54,12 +63,29 @@ public class LeafDamage : MonoBehaviour
             return;
         }
 
+        // Nacteni textury slizu
+        if (slimeSprite != null)
+        {
+            Texture2D slimeTexture = slimeSprite.texture;
+
+            if (!slimeTexture.isReadable)
+            {
+                Debug.LogError("LeafDamage: U textury slizu zapni Read/Write!");
+                enabled = false;
+                return;
+            }
+
+            slimePixels = slimeTexture.GetPixels32();
+            slimeTextureWidth = slimeTexture.width;
+            slimeRect = slimeSprite.textureRect;
+        }
+
         Sprite sourceSprite = leafVisual.sprite;
         Texture2D sourceTexture = sourceSprite.texture;
 
         if (!sourceTexture.isReadable)
         {
-            Debug.LogError("LeafDamage: Na PNG zapni Read/Write!");
+            Debug.LogError("LeafDamage: Na PNG listu zapni Read/Write!");
             enabled = false;
             return;
         }
@@ -91,7 +117,6 @@ public class LeafDamage : MonoBehaviour
 
         pixels = new Color32[pixelCount];
 
-        // Prevod puvodniho obrazku do mensi pracovni textury.
         for (int y = 0; y < height; y++)
         {
             int sourceY = startY +
@@ -182,6 +207,10 @@ public class LeafDamage : MonoBehaviour
             }
         }
     }
+
+    // ==========================================
+    // KOUSANI LISTU
+    // ==========================================
 
     public void Bite(Vector2 worldPosition)
     {
@@ -279,13 +308,157 @@ public class LeafDamage : MonoBehaviour
 
         if (changed)
         {
-            // Aktualizujeme pouze mensi texturu.
             damageTexture.SetPixels32(pixels);
             damageTexture.Apply(false, false);
 
             topologyPending = true;
         }
     }
+
+    // ==========================================
+    // OPRAVA LISTU SLIZEM
+    // ==========================================
+
+    public void Repair(Vector2 worldPosition)
+    {
+        if (damageTexture == null ||
+            slimePixels == null ||
+            leafVisual == null)
+            return;
+
+        Transform visual = leafVisual.transform;
+
+        Vector3 localPosition =
+            visual.InverseTransformPoint(worldPosition);
+
+        Bounds bounds = damagedSprite.bounds;
+
+        int centerX = Mathf.RoundToInt(
+            (localPosition.x - bounds.min.x) *
+            damagePixelsPerUnit
+        );
+
+        int centerY = Mathf.RoundToInt(
+            (localPosition.y - bounds.min.y) *
+            damagePixelsPerUnit
+        );
+
+        float scaleX = Mathf.Max(
+            0.0001f, Mathf.Abs(visual.lossyScale.x)
+        );
+
+        float scaleY = Mathf.Max(
+            0.0001f, Mathf.Abs(visual.lossyScale.y)
+        );
+
+        float radiusX =
+            repairRadius * damagePixelsPerUnit / scaleX;
+
+        float radiusY =
+            repairRadius * damagePixelsPerUnit / scaleY;
+
+        int minX = Mathf.Max(
+            0, Mathf.FloorToInt(centerX - radiusX)
+        );
+
+        int maxX = Mathf.Min(
+            width - 1, Mathf.CeilToInt(centerX + radiusX)
+        );
+
+        int minY = Mathf.Max(
+            0, Mathf.FloorToInt(centerY - radiusY)
+        );
+
+        int maxY = Mathf.Min(
+            height - 1, Mathf.CeilToInt(centerY + radiusY)
+        );
+
+        bool changed = false;
+
+        int slimeStartX = Mathf.RoundToInt(slimeRect.x);
+        int slimeStartY = Mathf.RoundToInt(slimeRect.y);
+        int slimeWidth = Mathf.RoundToInt(slimeRect.width);
+        int slimeHeight = Mathf.RoundToInt(slimeRect.height);
+
+        for (int y = minY; y <= maxY; y++)
+        {
+            int row = y * width;
+
+            for (int x = minX; x <= maxX; x++)
+            {
+                int index = row + x;
+
+                // Opravujeme pouze puvodni plochu listu.
+                if (!originalPixels[index] || safePixels[index])
+                    continue;
+
+                float pixelX =
+                    bounds.min.x + (x + 0.5f) / damagePixelsPerUnit;
+
+                float pixelY =
+                    bounds.min.y + (y + 0.5f) / damagePixelsPerUnit;
+
+                float dx = (pixelX - localPosition.x) * scaleX;
+                float dy = (pixelY - localPosition.y) * scaleY;
+
+                float distanceSquared = dx * dx + dy * dy;
+
+                if (distanceSquared > repairRadius * repairRadius)
+                    continue;
+
+                float u = Mathf.Clamp01(
+                    dx / (2f * repairRadius) + 0.5f
+                );
+
+                float v = Mathf.Clamp01(
+                    dy / (2f * repairRadius) + 0.5f
+                );
+
+                int slimeX = Mathf.Clamp(
+                    slimeStartX + Mathf.FloorToInt(u * slimeWidth),
+                    slimeStartX,
+                    slimeStartX + slimeWidth - 1
+                );
+
+                int slimeY = Mathf.Clamp(
+                    slimeStartY + Mathf.FloorToInt(v * slimeHeight),
+                    slimeStartY,
+                    slimeStartY + slimeHeight - 1
+                );
+
+                Color32 slimeColor =
+                    slimePixels[slimeY * slimeTextureWidth + slimeX];
+
+                // Pruhledna mista obrazku vyplnime zakladni
+                // barvou slizu, aby oprava byla pruchozi.
+                if (slimeColor.a < 10)
+                {
+                    slimeColor = new Color32(160, 255, 40, 255);
+                }
+                else
+                {
+                    slimeColor.a = 255;
+                }
+
+                pixels[index] = slimeColor;
+                safePixels[index] = true;
+
+                changed = true;
+            }
+        }
+
+        if (changed)
+        {
+            damageTexture.SetPixels32(pixels);
+            damageTexture.Apply(false, false);
+
+            topologyPending = true;
+        }
+    }
+
+    // ==========================================
+    // DETEKCE ODTRZENYCH CASTI
+    // ==========================================
 
     void CheckDetachedAreas()
     {
@@ -416,6 +589,10 @@ public class LeafDamage : MonoBehaviour
         floodQueue.Enqueue(index);
     }
 
+    // ==========================================
+    // ODSTRANENI ODTRZENYCH CASTI
+    // ==========================================
+
     void UpdateDetachedRegions()
     {
         if (detachedRegions.Count == 0)
@@ -458,6 +635,10 @@ public class LeafDamage : MonoBehaviour
             damageTexture.Apply(false, false);
         }
     }
+
+    // ==========================================
+    // KONTROLA BEZPECNE PLOCHY
+    // ==========================================
 
     public bool IsSafeAt(Vector2 worldPosition)
     {

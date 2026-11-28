@@ -1,0 +1,1287 @@
+fileFormatVersion: 2
+guid: 4e28b06af05885044b24c9f92d188366
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2197706139619381612
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_0"
+  - first:
+      213: -1581648691269483762
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_1"
+  - first:
+      213: 5867757088603047093
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_2"
+  - first:
+      213: -3739508575139687524
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_3"
+  - first:
+      213: 3178803380293275261
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_4"
+  - first:
+      213: -4421555184591520104
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_5"
+  - first:
+      213: -1143719710987447523
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_6"
+  - first:
+      213: 6856560958300198149
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_7"
+  - first:
+      213: -64747374552285511
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_8"
+  - first:
+      213: -8800428018919930877
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_9"
+  - first:
+      213: -7601659085374201559
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_10"
+  - first:
+      213: 7587522968723926840
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_11"
+  - first:
+      213: 2930729072677313649
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_12"
+  - first:
+      213: 6745672244016152644
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_13"
+  - first:
+      213: -1024817091544273849
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_14"
+  - first:
+      213: 4472788793930787170
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_15"
+  - first:
+      213: -6727316221785383244
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_16"
+  - first:
+      213: -4177253404868956842
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_17"
+  - first:
+      213: -3403507016685181305
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_18"
+  - first:
+      213: -6389359316690516330
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_19"
+  - first:
+      213: -4577787722057075196
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_20"
+  - first:
+      213: 8813563783622082201
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_21"
+  - first:
+      213: -788130597400257626
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_22"
+  - first:
+      213: 8068964795196707271
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_23"
+  - first:
+      213: -5243683085201735518
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_24"
+  - first:
+      213: -4639011189547776300
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_25"
+  - first:
+      213: -4732061801689956082
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_26"
+  - first:
+      213: -5953926388526241143
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_27"
+  - first:
+      213: -5034347698036915888
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_28"
+  - first:
+      213: -8879185814392032745
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_29"
+  - first:
+      213: -5509915836825614772
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_30"
+  - first:
+      213: 2867004521277120672
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_31"
+  - first:
+      213: 6955425901550136863
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_32"
+  - first:
+      213: 1794788342263946176
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_33"
+  - first:
+      213: -6948190408388663257
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_34"
+  - first:
+      213: 5451616960795133131
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_35"
+  - first:
+      213: 2622440350959129717
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_36"
+  - first:
+      213: -2131578892396966721
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_37"
+  - first:
+      213: 5895223602879993372
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_38"
+  - first:
+      213: 5072569533742215877
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_39"
+  - first:
+      213: -3743585272904663040
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_40"
+  - first:
+      213: -6879405408547006471
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_41"
+  - first:
+      213: 2665488862600983567
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_42"
+  - first:
+      213: 4440790619269762275
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_43"
+  - first:
+      213: -5738202574765259515
+    second: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_44"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1347
+        height: 1003
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49eaa43f8ed2081e0800000000000000
+      internalID: -2197706139619381612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_1"
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 967
+        width: 39
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03cb6d25eadc0ae0800000000000000
+      internalID: -1581648691269483762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_2"
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 997
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4077ebbf57e6150800000000000000
+      internalID: 5867757088603047093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_3"
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 957
+        width: 45
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c93954083c89a1cc0800000000000000
+      internalID: -3739508575139687524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_4"
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 963
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e013515d06d1c20800000000000000
+      internalID: 3178803380293275261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_5"
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 978
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89eb2ab6cfa73a2c0800000000000000
+      internalID: -4421555184591520104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_6"
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 939
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d131bf78bf0b020f0800000000000000
+      internalID: -1143719710987447523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_7"
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 957
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5059b4c2dd5672f50800000000000000
+      internalID: 6856560958300198149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_8"
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 963
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9befbab1b98f91ff0800000000000000
+      internalID: -64747374552285511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_9"
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 958
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30402ece7599ed580800000000000000
+      internalID: -8800428018919930877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_10"
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 939
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92166a0565b718690800000000000000
+      internalID: -7601659085374201559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_11"
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 953
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83f28eb80fb4c4960800000000000000
+      internalID: 7587522968723926840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_12"
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 943
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c57dd509a0ca820800000000000000
+      internalID: 2930729072677313649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_13"
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 945
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4408bc37a217d9d50800000000000000
+      internalID: 6745672244016152644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_14"
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 931
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74c21c2f84e17c1f0800000000000000
+      internalID: -1024817091544273849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_15"
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 917
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269a791d5b9821e30800000000000000
+      internalID: 4472788793930787170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_16"
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 773
+        width: 115
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4be52c40a85c3a2a0800000000000000
+      internalID: -6727316221785383244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_17"
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 877
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65daef9092a6706c0800000000000000
+      internalID: -4177253404868956842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_18"
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 833
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7862eef966054c0d0800000000000000
+      internalID: -3403507016685181305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_19"
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 825
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6964452cd8f6457a0800000000000000
+      internalID: -6389359316690516330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_20"
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 761
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406b4a9225e6870c0800000000000000
+      internalID: -4577787722057075196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_21"
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 711
+        width: 53
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99eba00a091105a70800000000000000
+      internalID: 8813563783622082201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_22"
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 741
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab5759b56fff05f0800000000000000
+      internalID: -788130597400257626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_23"
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 741
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c115d2eab8baff60800000000000000
+      internalID: 8068964795196707271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_24"
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 705
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a083d72402ba37b0800000000000000
+      internalID: -5243683085201735518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_25"
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 631
+        width: 76
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d641f1d6ebee9fb0800000000000000
+      internalID: -4639011189547776300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_26"
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 437
+        width: 83
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e014317ecd6545eb0800000000000000
+      internalID: -4732061801689956082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_27"
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 271
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98aa111be776f5da0800000000000000
+      internalID: -5953926388526241143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_28"
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 311
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05144b61177622ab0800000000000000
+      internalID: -5034347698036915888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_29"
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 233
+        width: 57
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712b976bb8bc6c480800000000000000
+      internalID: -8879185814392032745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_30"
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 318
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c46c5bb3db8d883b0800000000000000
+      internalID: -5509915836825614772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_31"
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 273
+        width: 53
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a0692c0c65a9c720800000000000000
+      internalID: 2867004521277120672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_32"
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 223
+        width: 41
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e627b8103a68060800000000000000
+      internalID: 6955425901550136863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_33"
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 41
+        width: 115
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cb97a3fc7e58e810800000000000000
+      internalID: 1794788342263946176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_34"
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 231
+        width: 37
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 728a73cf2a1139f90800000000000000
+      internalID: -6948190408388663257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_35"
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 207
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc440bfedb808ab40800000000000000
+      internalID: 5451616960795133131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_36"
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 79
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 574d19bda97c46420800000000000000
+      internalID: 2622440350959129717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_37"
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 91
+        width: 31
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc45fb7a4c1b62e0800000000000000
+      internalID: -2131578892396966721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_38"
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 101
+        width: 33
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c161921f1aa00d150800000000000000
+      internalID: 5895223602879993372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_39"
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 79
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c27c258d13656640800000000000000
+      internalID: 5072569533742215877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_40"
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 19
+        width: 37
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0004226570d1c0cc0800000000000000
+      internalID: -3743585272904663040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_41"
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 47
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f797a5ca317780a0800000000000000
+      internalID: -6879405408547006471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_42"
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 57
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0477188ff7bdf420800000000000000
+      internalID: 2665488862600983567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_43"
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 15
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ec06773a8bd0ad30800000000000000
+      internalID: 4440790619269762275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_44"
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 29
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50582e9192fcd50b0800000000000000
+      internalID: -5738202574765259515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_0": -2197706139619381612
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_1": -1581648691269483762
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_10": -7601659085374201559
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_11": 7587522968723926840
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_12": 2930729072677313649
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_13": 6745672244016152644
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_14": -1024817091544273849
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_15": 4472788793930787170
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_16": -6727316221785383244
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_17": -4177253404868956842
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_18": -3403507016685181305
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_19": -6389359316690516330
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_2": 5867757088603047093
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_20": -4577787722057075196
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_21": 8813563783622082201
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_22": -788130597400257626
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_23": 8068964795196707271
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_24": -5243683085201735518
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_25": -4639011189547776300
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_26": -4732061801689956082
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_27": -5953926388526241143
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_28": -5034347698036915888
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_29": -8879185814392032745
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_3": -3739508575139687524
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_30": -5509915836825614772
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_31": 2867004521277120672
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_32": 6955425901550136863
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_33": 1794788342263946176
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_34": -6948190408388663257
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_35": 5451616960795133131
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_36": 2622440350959129717
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_37": -2131578892396966721
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_38": 5895223602879993372
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_39": 5072569533742215877
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_4": 3178803380293275261
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_40": -3743585272904663040
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_41": -6879405408547006471
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_42": 2665488862600983567
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_43": 4440790619269762275
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_44": -5738202574765259515
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_5": -4421555184591520104
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_6": -1143719710987447523
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_7": 6856560958300198149
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_8": -64747374552285511
+      "Leskl\xE1 neonov\u011B zelen\xE1 slizov\xE1 lou\u017Ee_9": -8800428018919930877
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
