@@ -15,6 +15,7 @@ public class LeafDamage : MonoBehaviour
 
     private Color[] originalPixels;
     private bool[] originalLeafPixels;
+    private bool[] safePixels;
 
     private int textureWidth;
     private int textureHeight;
@@ -51,10 +52,12 @@ public class LeafDamage : MonoBehaviour
         );
 
         originalLeafPixels = new bool[originalPixels.Length];
+        safePixels = new bool[originalPixels.Length];
 
         for (int i = 0; i < originalPixels.Length; i++)
         {
             originalLeafPixels[i] = originalPixels[i].a > 0.01f;
+            safePixels[i] = originalLeafPixels[i];
         }
 
         damageTexture = new Texture2D(
@@ -137,12 +140,13 @@ public class LeafDamage : MonoBehaviour
 
                 int index = y * textureWidth + x;
 
-                // Nikdy nekoušeme pùvodnì prùhledné okolí.
-                if (originalLeafPixels[index])
+                if (originalLeafPixels[index] && safePixels[index])
                 {
                     Color pixel = damageTexture.GetPixel(x, y);
                     pixel.a = 0;
+
                     damageTexture.SetPixel(x, y, pixel);
+                    safePixels[index] = false;
                 }
             }
         }
@@ -150,10 +154,10 @@ public class LeafDamage : MonoBehaviour
         damageTexture.Apply();
     }
 
-
     public bool IsSafeAt(Vector2 worldPosition)
     {
-        if (damageTexture == null || damagedSprite == null)
+        if (damageTexture == null || damagedSprite == null ||
+            leafVisual == null)
             return false;
 
         Vector3 localPosition =
@@ -175,15 +179,13 @@ public class LeafDamage : MonoBehaviour
 
         int index = y * textureWidth + x;
 
-        if (!originalLeafPixels[index])
-            return false;
-
-        return damageTexture.GetPixel(x, y).a > 0.01f;
+        return safePixels[index];
     }
 
     public bool IsHoleAt(Vector2 worldPosition)
     {
         return !IsSafeAt(worldPosition);
     }
-
 }
+
+

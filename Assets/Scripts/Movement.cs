@@ -18,6 +18,9 @@ public class SnakeMovement : MonoBehaviour
     public float biteInterval = 0.08f;
     public LeafDamage leafDamage;
 
+    [Range(0.5f, 1f)]
+    public float bitePositionAlongBody = 0.75f;
+
     private float biteTimer = 0f;
 
     [Header("Body")]
@@ -33,6 +36,16 @@ public class SnakeMovement : MonoBehaviour
     public int startingLives = 3;
     public float fallDuration = 0.6f;
     public float respawnDelay = 2f;
+
+    [Header("Fall Detection")]
+    [Range(0f, 1f)]
+    public float unsafeBodyThreshold = 0.6f;
+
+    public float fallCheckInterval = 0.1f;
+    public float fallSampleSpacing = 0.15f;
+
+    private Collider2D[] bodyColliders;
+    private float fallCheckTimer = 0f;
 
     private int lives;
     private bool isFalling = false;
@@ -58,6 +71,9 @@ public class SnakeMovement : MonoBehaviour
 
         snakeRoot = owner != null ? owner.transform : transform;
 
+        bodyColliders =
+            snakeRoot.GetComponentsInChildren<Collider2D>();
+
         startHeadPosition = transform.position;
         startHeadRotation = transform.rotation;
         originalRootScale = snakeRoot.localScale;
@@ -76,16 +92,21 @@ public class SnakeMovement : MonoBehaviour
 
         MoveHead();
 
-        // Kontrola díry nebo prostoru mimo list.
-        if (leafDamage != null &&
-            leafDamage.IsHoleAt(transform.position))
-        {
-            StartCoroutine(FallAndRespawn());
-            return;
-        }
-
         RecordPosition();
         UpdateBody();
+
+        fallCheckTimer -= Time.deltaTime;
+
+        if (leafDamage != null && fallCheckTimer <= 0f)
+        {
+            fallCheckTimer = fallCheckInterval;
+
+            if (IsMostlyOutsideLeaf())
+            {
+                StartCoroutine(FallAndRespawn());
+                return;
+            }
+        }
     }
 
     void InitializePath()
@@ -96,8 +117,10 @@ public class SnakeMovement : MonoBehaviour
 
         for (int i = 1; i <= 200; i++)
         {
-            path.Add(transform.position -
-                (Vector3)moveDirection * (recordStep * i));
+            path.Add(
+                transform.position -
+                (Vector3)moveDirection * (recordStep * i)
+            );
         }
 
         UpdateBody();
@@ -124,12 +147,11 @@ public class SnakeMovement : MonoBehaviour
 
         if (input.sqrMagnitude > 0.01f)
         {
-            float targetAngle = Mathf.Atan2(input.y, input.x) * Mathf.Rad2Deg;
+            float targetAngle =
+                Mathf.Atan2(input.y, input.x) * Mathf.Rad2Deg;
 
-            float currentAngle = Mathf.Atan2(
-                moveDirection.y,
-                moveDirection.x
-            ) * Mathf.Rad2Deg;
+            float currentAngle =
+                Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg;
 
             float newAngle = Mathf.MoveTowardsAngle(
                 currentAngle,
@@ -151,13 +173,24 @@ public class SnakeMovement : MonoBehaviour
             ? speed * eatingSpeedMultiplier
             : speed;
 
+        // Kousání probíhá v zadní polovinì tìla.
         if (isBiting && leafDamage != null)
         {
             biteTimer -= Time.deltaTime;
 
             if (biteTimer <= 0f)
             {
-                leafDamage.Bite(transform.position);
+                float totalBodyLength =
+                    bodySpacing * bodyParts.Length;
+
+                float biteDistance =
+                    totalBodyLength * bitePositionAlongBody;
+
+                Vector3 bitePosition =
+                    GetPositionBehind(biteDistance);
+
+                leafDamage.Bite(bitePosition);
+
                 biteTimer = biteInterval;
             }
         }
@@ -185,25 +218,91 @@ public class SnakeMovement : MonoBehaviour
         );
     }
 
+    bool IsMostlyOutsideLeaf()
+    {
+        if (bodyColliders == null || bodyColliders.Length == 0)
+            return false;
+
+        int totalSamples = 0;
+        int unsafeSamples = 0;
+
+        float spacing = Mathf.Max(0.02f, fallSampleSpacing);
+
+        foreach (Collider2D col in bodyColliders)
+        {
+            if (col == null || !col.enabled ||
+                !col.gameObject.activeInHierarchy)
+                continue;
+
+            Bounds bounds = col.bounds;
+
+            int samplesBefore = totalSamples;
+
+            for (float x = bounds.min.x + spacing * 0.5f;
+                 x <= bounds.max.x;
+                 x += spacing)
+            {
+                for (float y = bounds.min.y + spacing * 0.5f;
+                     y <= bounds.max.y;
+                     y += spacing)
+                {
+                    Vector2 point = new Vector2(x, y);
+
+                    if (!col.OverlapPoint(point))
+                        continue;
+
+                    totalSamples++;
+
+                    if (!leafDamage.IsSafeAt(point))
+                        unsafeSamples++;
+                }
+            }
+
+            if (totalSamples == samplesBefore)
+            {
+                Vector2 center = bounds.center;
+                Vector2 point = col.ClosestPoint(center);
+
+                if (col.OverlapPoint(point))
+                {
+                    totalSamples++;
+
+                    if (!leafDamage.IsSafeAt(point))
+                        unsafeSamples++;
+                }
+            }
+        }
+
+        if (totalSamples == 0)
+            return false;
+
+        float unsafePercentage =
+            (float)unsafeSamples / totalSamples;
+
+        return unsafePercentage > unsafeBodyThreshold;
+    }
+
     IEnumerator FallAndRespawn()
     {
         isFalling = true;
 
         lives--;
 
-        Debug.Log("SLIMÁK SPADL! Zbývající životy: " + lives);
+        Debug.Log(
+            "SLIMÁK SPADL! Zbývající životy: " + lives
+        );
 
         knockbackVelocity = Vector2.zero;
         biteTimer = 0f;
 
-        // Zmenšení celého slimáka.
         float elapsed = 0f;
 
         while (elapsed < fallDuration)
         {
             elapsed += Time.deltaTime;
 
-            float progress = Mathf.Clamp01(elapsed / fallDuration);
+            float progress =
+                Mathf.Clamp01(elapsed / fallDuration);
 
             snakeRoot.localScale = Vector3.Lerp(
                 originalRootScale,
@@ -216,18 +315,17 @@ public class SnakeMovement : MonoBehaviour
 
         snakeRoot.localScale = Vector3.zero;
 
-        // Pokud nezbývají životy, hra pro tohoto slimáka konèí.
         if (lives <= 0)
         {
             gameOver = true;
+
             Debug.Log("SLIMÁK VYÈERPAL VŠECHNY ŽIVOTY!");
+
             yield break;
         }
 
-        // Pauza pøed návratem.
         yield return new WaitForSeconds(respawnDelay);
 
-        // Návrat na pùvodní pozici.
         snakeRoot.localScale = originalRootScale;
 
         transform.position = startHeadPosition;
@@ -240,6 +338,7 @@ public class SnakeMovement : MonoBehaviour
 
         InitializePath();
 
+        fallCheckTimer = 0f;
         isFalling = false;
 
         Debug.Log("SLIMÁK SE VRÁTIL DO HRY!");
@@ -268,8 +367,11 @@ public class SnakeMovement : MonoBehaviour
         if (isFalling || gameOver)
             return;
 
-        SnakeOwner otherOwner = other.GetComponentInParent<SnakeOwner>();
-        SnakeOwner myOwner = GetComponentInParent<SnakeOwner>();
+        SnakeOwner otherOwner =
+            other.GetComponentInParent<SnakeOwner>();
+
+        SnakeOwner myOwner =
+            GetComponentInParent<SnakeOwner>();
 
         Debug.Log("NARAZIL JSEM DO: " + other.name);
 
@@ -312,7 +414,12 @@ public class SnakeMovement : MonoBehaviour
             ) + 10;
 
             if (path.Count > maxPoints)
-                path.RemoveRange(maxPoints, path.Count - maxPoints);
+            {
+                path.RemoveRange(
+                    maxPoints,
+                    path.Count - maxPoints
+                );
+            }
         }
     }
 
@@ -323,7 +430,8 @@ public class SnakeMovement : MonoBehaviour
 
         for (int i = 0; i < path.Count; i++)
         {
-            float segmentDistance = Vector3.Distance(previous, path[i]);
+            float segmentDistance =
+                Vector3.Distance(previous, path[i]);
 
             if (traveled + segmentDistance >= distance)
             {
@@ -352,7 +460,8 @@ public class SnakeMovement : MonoBehaviour
         {
             float distance = bodySpacing * (i + 1);
 
-            bodyParts[i].position = GetPositionBehind(distance);
+            bodyParts[i].position =
+                GetPositionBehind(distance);
 
             Vector3 direction =
                 GetPositionBehind(distance - 0.1f) -
@@ -360,10 +469,8 @@ public class SnakeMovement : MonoBehaviour
 
             if (direction.sqrMagnitude > 0.0001f)
             {
-                float angle = Mathf.Atan2(
-                    direction.y,
-                    direction.x
-                ) * Mathf.Rad2Deg;
+                float angle =
+                    Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
                 bodyParts[i].rotation = Quaternion.Euler(
                     0f,

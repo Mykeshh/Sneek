@@ -906,6 +906,7 @@ MonoBehaviour:
   eatingSpeedMultiplier: 0.65
   biteInterval: 0.08
   leafDamage: {fileID: 929098707}
+  bitePositionAlongBody: 0.75
   bodyParts:
   - {fileID: 1354247452}
   - {fileID: 1179506212}
@@ -915,6 +916,12 @@ MonoBehaviour:
   recordStep: 0.05
   knockbackForce: 12
   knockbackDuration: 0.8
+  startingLives: 3
+  fallDuration: 0.6
+  respawnDelay: 2
+  unsafeBodyThreshold: 0.6
+  fallCheckInterval: 0.1
+  fallSampleSpacing: 0.15
 --- !u!95 &727396948
 Animator:
   serializedVersion: 7
@@ -1137,22 +1144,60 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e59e0dfc5f6afe94fb448ce8e0962f86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 5
+  speed: 2
   rotationSpeed: 360
   useWASD: 0
   biteKey: 256
   eatingSpeedMultiplier: 0.65
   biteInterval: 0.08
   leafDamage: {fileID: 929098707}
+  bitePositionAlongBody: 0.75
   bodyParts:
   - {fileID: 1794056139}
   - {fileID: 522353161}
   - {fileID: 616887259}
   - {fileID: 1888542474}
-  bodySpacing: 0.6
-  recordStep: 0.05
+  bodySpacing: 0.3
+  recordStep: 0.01
   knockbackForce: 12
   knockbackDuration: 0.8
+  startingLives: 3
+  fallDuration: 0.6
+  respawnDelay: 2
+  unsafeBodyThreshold: 0.6
+  fallCheckInterval: 0.1
+  fallSampleSpacing: 0.15
+--- !u!1 &865742782
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 865742783}
+  m_Layer: 0
+  m_Name: LeafAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &865742783
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 865742782}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1130790737}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &929098705
 GameObject:
   m_ObjectHideFlags: 0
@@ -1198,7 +1243,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LeafDamage
   leafVisual: {fileID: 1238246700}
-  biteRadius: 0.35
+  biteRadius: 0.2
 --- !u!1 &992829234
 GameObject:
   m_ObjectHideFlags: 0
@@ -1275,6 +1320,7 @@ Transform:
   m_Children:
   - {fileID: 1238246699}
   - {fileID: 929098706}
+  - {fileID: 865742783}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1179506209
@@ -2168,7 +2214,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4, y: -1.6906257, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 759893609}
@@ -2357,7 +2403,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.75, y: -1.6906257, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 727396946}
