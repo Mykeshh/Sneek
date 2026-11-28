@@ -150,7 +150,8 @@ public class LeafDamage : MonoBehaviour
         damageTexture.Apply();
     }
 
-    public bool IsHoleAt(Vector2 worldPosition)
+
+    public bool IsSafeAt(Vector2 worldPosition)
     {
         if (damageTexture == null || damagedSprite == null)
             return false;
@@ -168,18 +169,21 @@ public class LeafDamage : MonoBehaviour
             (localPosition.y - bounds.min.y) * pixelsPerUnit
         );
 
-        // Mimo obrázek listu = pád.
         if (x < 0 || x >= textureWidth ||
             y < 0 || y >= textureHeight)
-            return true;
+            return false;
 
         int index = y * textureWidth + x;
 
-        // Pùvodnì prùhledné okolí = pád.
         if (!originalLeafPixels[index])
-            return true;
+            return false;
 
-        // Vykousané místo = pád.
-        return damageTexture.GetPixel(x, y).a <= 0.01f;
+        return damageTexture.GetPixel(x, y).a > 0.01f;
     }
+
+    public bool IsHoleAt(Vector2 worldPosition)
+    {
+        return !IsSafeAt(worldPosition);
+    }
+
 }
