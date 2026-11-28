@@ -1185,6 +1185,10 @@ MonoBehaviour:
   biteInterval: 0.12
   leafDamage: {fileID: 929098707}
   bitePositionAlongBody: 1
+  secondsToEarnPatch: 2.5
+  maxPatches: 1
+  storedPatches: 0
+  eatingProgress: 0
   bodyParts:
   - {fileID: 1794056139}
   - {fileID: 522353161}
@@ -1194,7 +1198,11 @@ MonoBehaviour:
   recordStep: 0.05
   knockbackForce: 8
   knockbackDuration: 0.35
-  fallDuration: 0.6
+  sinkDuration: 0.45
+  fallDuration: 0.8
+  fallStartScale: 0.95
+  fallEndScale: 0.95
+  fallAcceleration: 2
   unsafeBodyThreshold: 0.6
   fallCheckInterval: 0.1
   fallSampleSpacing: 0.15
@@ -1211,6 +1219,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeRepairInput
   leafDamage: {fileID: 929098707}
+  snakeMovement: {fileID: 759893613}
   repairKey: 257
   repairDistance: 0.6
 --- !u!1 &827742007
@@ -1363,6 +1372,10 @@ MonoBehaviour:
   biteInterval: 0.12
   leafDamage: {fileID: 929098707}
   bitePositionAlongBody: 1
+  secondsToEarnPatch: 2.5
+  maxPatches: 1
+  storedPatches: 0
+  eatingProgress: 0
   bodyParts:
   - {fileID: 156968402}
   - {fileID: 171385936}
@@ -1372,7 +1385,11 @@ MonoBehaviour:
   recordStep: 0.05
   knockbackForce: 8
   knockbackDuration: 0.35
-  fallDuration: 0.6
+  sinkDuration: 0.2
+  fallDuration: 0.8
+  fallStartScale: 0.95
+  fallEndScale: 0.95
+  fallAcceleration: 2
   unsafeBodyThreshold: 0.6
   fallCheckInterval: 0.1
   fallSampleSpacing: 0.15
@@ -1389,6 +1406,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeRepairInput
   leafDamage: {fileID: 929098707}
+  snakeMovement: {fileID: 827742011}
   repairKey: 104
   repairDistance: 0.6
 --- !u!1 &862907031
@@ -1619,8 +1637,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LeafDamage
   leafVisual: {fileID: 1238246700}
   slimeSprite: {fileID: -2197706139619381612, guid: 4e28b06af05885044b24c9f92d188366, type: 3}
-  repairRadius: 0.45
-  biteRadius: 0.15
+  repairRadius: 1
+  biteRadius: 0.16
+  edgeWidthPixels: 2
+  edgeDarkness: 1
   damageResolutionScale: 0.5
   warningDuration: 2
   topologyCheckInterval: 0.25
@@ -1692,7 +1712,7 @@ Transform:
   m_GameObject: {fileID: 947448053}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.75, y: -1.6906257, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2464,7 +2484,7 @@ Transform:
   m_GameObject: {fileID: 1935212698}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4, y: -1.6906257, z: 0}
+  m_LocalPosition: {x: -8, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:

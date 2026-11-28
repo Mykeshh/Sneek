@@ -19,6 +19,13 @@ public class SnakeMovement : MonoBehaviour
     [Range(0.5f, 1f)]
     public float bitePositionAlongBody = 0.75f;
 
+    [Header("Zasoba zaplat")]
+    public float secondsToEarnPatch = 2.5f;
+    public int maxPatches = 1;
+
+    [SerializeField] private int storedPatches = 0;
+    [SerializeField] private float eatingProgress = 0f;
+
     private float biteTimer;
 
     [Header("Body")]
@@ -31,7 +38,11 @@ public class SnakeMovement : MonoBehaviour
     public float knockbackDuration = 0.4f;
 
     [Header("Elimination")]
-    public float fallDuration = 0.6f;
+    public float sinkDuration = 0.3f;
+    public float fallDuration = 1.2f;
+    public float fallStartScale = 0.85f;
+    public float fallEndScale = 0.35f;
+    public float fallAcceleration = 2f;
 
     [Header("Fall Detection")]
     [Range(0f, 1f)]
@@ -41,13 +52,23 @@ public class SnakeMovement : MonoBehaviour
     public float fallSampleSpacing = 0.15f;
 
     private Collider2D[] bodyColliders;
+    private SpriteRenderer[] snakeRenderers;
+    private int[] originalSortingOrders;
+
+    private int leafSortingLayerID;
+    private int leafSortingOrder = -10;
+
     private float fallCheckTimer;
 
     private Transform snakeRoot;
 
     private bool isFalling;
     private float fallElapsed;
-    private Vector3 fallStartScale;
+
+    private Vector3 deathStartPosition;
+    private Vector3 deathStartScale;
+
+    private float fallDistance;
 
     private Vector3[] pathPoints;
     private int pathCapacity;
@@ -69,6 +90,17 @@ public class SnakeMovement : MonoBehaviour
         snakeRoot = owner != null ? owner.transform : transform;
 
         bodyColliders = snakeRoot.GetComponentsInChildren<Collider2D>();
+        snakeRenderers = snakeRoot.GetComponentsInChildren<SpriteRenderer>(true);
+
+        FindLeafSortingSettings();
+
+        originalSortingOrders = new int[snakeRenderers.Length];
+
+        for (int i = 0; i < snakeRenderers.Length; i++)
+        {
+            if (snakeRenderers[i] != null)
+                originalSortingOrders[i] = snakeRenderers[i].sortingOrder;
+        }
 
         int bodyCount = bodyParts != null ? bodyParts.Length : 0;
 
@@ -84,6 +116,31 @@ public class SnakeMovement : MonoBehaviour
         InitializePath();
 
         Debug.Log("Slimák pøipraven.");
+    }
+
+    void FindLeafSortingSettings()
+    {
+        SpriteRenderer leafRenderer = null;
+
+        GameObject leafObject = GameObject.Find("LeafVisual");
+
+        if (leafObject != null)
+            leafRenderer = leafObject.GetComponent<SpriteRenderer>();
+
+        if (leafRenderer != null)
+        {
+            leafSortingLayerID = leafRenderer.sortingLayerID;
+            leafSortingOrder = leafRenderer.sortingOrder;
+        }
+        else
+        {
+            Debug.LogWarning(
+                "SnakeMovement: Nepodaøilo se najít LeafVisual."
+            );
+
+            if (snakeRenderers.Length > 0 && snakeRenderers[0] != null)
+                leafSortingLayerID = snakeRenderers[0].sortingLayerID;
+        }
     }
 
     void Update()
@@ -191,7 +248,10 @@ public class SnakeMovement : MonoBehaviour
 
                 Vector3 bitePosition = GetPositionBehind(biteDistance);
 
-                leafDamage.Bite(bitePosition);
+                bool successfullyBit = leafDamage.Bite(bitePosition);
+
+                if (successfullyBit)
+                    RegisterSuccessfulBite();
 
                 biteTimer = biteInterval;
             }
@@ -217,6 +277,50 @@ public class SnakeMovement : MonoBehaviour
             0f,
             Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg
         );
+    }
+
+    void RegisterSuccessfulBite()
+    {
+        if (storedPatches >= maxPatches)
+            return;
+
+        eatingProgress += biteInterval;
+
+        if (eatingProgress >= secondsToEarnPatch)
+        {
+            storedPatches = maxPatches;
+            eatingProgress = 0f;
+
+            Debug.Log("SLIMAK ZISKAL ZAPLÁTU!");
+        }
+    }
+
+    public bool HasPatch()
+    {
+        return storedPatches > 0;
+    }
+
+    public bool UsePatch()
+    {
+        if (storedPatches <= 0)
+            return false;
+
+        storedPatches--;
+        eatingProgress = 0f;
+
+        Debug.Log("SLIMAK POUZIL ZAPLÁTU!");
+
+        return true;
+    }
+
+    public int GetStoredPatches()
+    {
+        return storedPatches;
+    }
+
+    public float GetEatingProgress()
+    {
+        return Mathf.Clamp01(eatingProgress / Mathf.Max(0.01f, secondsToEarnPatch));
     }
 
     void RecordPosition()
@@ -399,29 +503,125 @@ public class SnakeMovement : MonoBehaviour
         isFalling = true;
         fallElapsed = 0f;
 
-        fallStartScale = snakeRoot.localScale;
+        deathStartPosition = snakeRoot.position;
+        deathStartScale = snakeRoot.localScale;
 
         knockbackVelocity = Vector2.zero;
         biteTimer = 0f;
 
-        Debug.Log("SLIMÁK VYPADL ZE HRY!");
+        foreach (Collider2D col in bodyColliders)
+        {
+            if (col != null)
+                col.enabled = false;
+        }
+
+        // Pád bude vždy pøímo dolù po svìtové ose Y.
+        fallDistance = CalculateFallDistance(Camera.main);
+
+        Debug.Log("SLIMÁK ZAÈÍNÁ PADAT PØÍMO DOLÙ!");
+    }
+
+    float CalculateFallDistance(Camera cam)
+    {
+        if (cam == null || !cam.orthographic)
+            return 15f;
+
+        // Zjistíme skuteèné hranice všech èástí slimáka.
+        bool hasBounds = false;
+        Bounds snakeBounds = new Bounds();
+
+        foreach (SpriteRenderer sr in snakeRenderers)
+        {
+            if (sr == null || !sr.enabled || !sr.gameObject.activeInHierarchy)
+                continue;
+
+            if (!hasBounds)
+            {
+                snakeBounds = sr.bounds;
+                hasBounds = true;
+            }
+            else
+            {
+                snakeBounds.Encapsulate(sr.bounds);
+            }
+        }
+
+        if (!hasBounds)
+            return 15f;
+
+        // Spodní okraj obrazovky pøímo pod slimákem.
+        float depth = Mathf.Abs(cam.transform.position.z - snakeRoot.position.z);
+
+        Vector3 screenBottom = cam.ViewportToWorldPoint(
+            new Vector3(
+                cam.WorldToViewportPoint(snakeBounds.center).x,
+                0f,
+                depth
+            )
+        );
+
+        // Vzdálenost od spodního okraje tìla ke spodnímu okraji obrazovky.
+        float distance = snakeBounds.min.y - screenBottom.y;
+
+        // Rezerva, aby celý slimák zmizel pod obrazovkou.
+        return Mathf.Max(2f, distance + 1f);
     }
 
     void UpdateFall()
     {
         fallElapsed += Time.deltaTime;
 
-        float duration = Mathf.Max(0.01f, fallDuration);
+        float safeSinkDuration = Mathf.Max(0.01f, sinkDuration);
+        float safeFallDuration = Mathf.Max(0.01f, fallDuration);
 
-        float progress = Mathf.Clamp01(fallElapsed / duration);
+        // FÁZE 1: Krátké zanoøení pod list.
+        if (fallElapsed < safeSinkDuration)
+        {
+            float progress = Mathf.Clamp01(fallElapsed / safeSinkDuration);
 
-        snakeRoot.localScale = Vector3.Lerp(
-            fallStartScale,
-            Vector3.zero,
-            progress
+            snakeRoot.localScale = Vector3.Lerp(
+                deathStartScale,
+                deathStartScale * fallStartScale,
+                progress
+            );
+
+            for (int i = 0; i < snakeRenderers.Length; i++)
+            {
+                SpriteRenderer sr = snakeRenderers[i];
+
+                if (sr == null)
+                    continue;
+
+                sr.sortingLayerID = leafSortingLayerID;
+                sr.sortingOrder = leafSortingOrder - 1;
+            }
+
+            return;
+        }
+
+        // FÁZE 2: Pád pouze po ose Y.
+        float fallProgress = Mathf.Clamp01(
+            (fallElapsed - safeSinkDuration) / safeFallDuration
         );
 
-        if (progress >= 1f)
+        float acceleration = Mathf.Max(0.1f, fallAcceleration);
+
+        float easedProgress = Mathf.Pow(fallProgress, acceleration);
+
+        // X a Z zùstávají pøesnì stejné jako pøi zaèátku pádu.
+        snakeRoot.position = new Vector3(
+            deathStartPosition.x,
+            deathStartPosition.y - fallDistance * easedProgress,
+            deathStartPosition.z
+        );
+
+        snakeRoot.localScale = Vector3.Lerp(
+            deathStartScale * fallStartScale,
+            deathStartScale * fallEndScale,
+            fallProgress
+        );
+
+        if (fallProgress >= 1f)
         {
             snakeRoot.gameObject.SetActive(false);
         }

@@ -14,6 +14,13 @@ public class LeafDamage : MonoBehaviour
     [Header("Kousani")]
     public float biteRadius = 0.35f;
 
+    [Header("Stinovani okraju der")]
+    [Range(1, 8)]
+    public int edgeWidthPixels = 3;
+
+    [Range(0f, 1f)]
+    public float edgeDarkness = 0.55f;
+
     [Header("Optimalizace")]
     [Range(0.25f, 1f)]
     public float damageResolutionScale = 0.5f;
@@ -26,6 +33,7 @@ public class LeafDamage : MonoBehaviour
     private Sprite damagedSprite;
 
     private Color32[] pixels;
+    private Color32[] basePixels;
     private Color32[] slimePixels;
 
     private int slimeTextureWidth;
@@ -33,6 +41,7 @@ public class LeafDamage : MonoBehaviour
 
     private bool[] originalPixels;
     private bool[] safePixels;
+    private bool[] slimeMask;
     private bool[] visited;
     private int[] oldRegionOwners;
 
@@ -63,7 +72,6 @@ public class LeafDamage : MonoBehaviour
             return;
         }
 
-        // Nacteni textury slizu
         if (slimeSprite != null)
         {
             Texture2D slimeTexture = slimeSprite.texture;
@@ -142,8 +150,11 @@ public class LeafDamage : MonoBehaviour
             }
         }
 
+        basePixels = (Color32[])pixels.Clone();
+
         originalPixels = new bool[pixelCount];
         safePixels = new bool[pixelCount];
+        slimeMask = new bool[pixelCount];
         visited = new bool[pixelCount];
         oldRegionOwners = new int[pixelCount];
 
@@ -153,6 +164,7 @@ public class LeafDamage : MonoBehaviour
 
             originalPixels[i] = isLeaf;
             safePixels[i] = isLeaf;
+            slimeMask[i] = false;
 
             oldRegionOwners[i] = -1;
         }
@@ -208,14 +220,94 @@ public class LeafDamage : MonoBehaviour
         }
     }
 
-    // ==========================================
-    // KOUSANI LISTU
-    // ==========================================
+    void RefreshEdgeShading(
+        int minX, int maxX,
+        int minY, int maxY)
+    {
+        int searchRadius = Mathf.Max(1, edgeWidthPixels);
 
-    public void Bite(Vector2 worldPosition)
+        int startX = Mathf.Max(0, minX - searchRadius);
+        int endX = Mathf.Min(width - 1, maxX + searchRadius);
+
+        int startY = Mathf.Max(0, minY - searchRadius);
+        int endY = Mathf.Min(height - 1, maxY + searchRadius);
+
+        int radiusSquared = searchRadius * searchRadius;
+
+        for (int y = startY; y <= endY; y++)
+        {
+            for (int x = startX; x <= endX; x++)
+            {
+                int index = y * width + x;
+
+                if (!originalPixels[index] || !safePixels[index])
+                    continue;
+
+                Color32 original = basePixels[index];
+
+                int nearestDistanceSquared = radiusSquared + 1;
+
+                for (int oy = -searchRadius; oy <= searchRadius; oy++)
+                {
+                    for (int ox = -searchRadius; ox <= searchRadius; ox++)
+                    {
+                        int distanceSquared = ox * ox + oy * oy;
+
+                        if (distanceSquared == 0 ||
+                            distanceSquared > radiusSquared ||
+                            distanceSquared >= nearestDistanceSquared)
+                            continue;
+
+                        int nx = x + ox;
+                        int ny = y + oy;
+
+                        if (nx < 0 || nx >= width ||
+                            ny < 0 || ny >= height)
+                            continue;
+
+                        int neighborIndex = ny * width + nx;
+
+                        if (originalPixels[neighborIndex] &&
+                            !safePixels[neighborIndex])
+                        {
+                            nearestDistanceSquared = distanceSquared;
+                        }
+                    }
+                }
+
+                if (nearestDistanceSquared > radiusSquared)
+                {
+                    pixels[index] = original;
+                    continue;
+                }
+
+                float distance = Mathf.Sqrt(nearestDistanceSquared);
+
+                float strength = edgeDarkness *
+                    (1f - (distance - 1f) / searchRadius);
+
+                strength = Mathf.Clamp01(strength);
+
+                Color32 shadow = new Color32(
+                    (byte)(original.r * 0.48f),
+                    (byte)(original.g * 0.38f),
+                    (byte)(original.b * 0.30f),
+                    original.a
+                );
+
+                pixels[index] = Color32.Lerp(
+                    original,
+                    shadow,
+                    strength
+                );
+            }
+        }
+    }
+
+    public bool Bite(Vector2 worldPosition)
     {
         if (damageTexture == null || leafVisual == null)
-            return;
+            return false;
 
         Transform visual = leafVisual.transform;
 
@@ -301,6 +393,7 @@ public class LeafDamage : MonoBehaviour
 
                 pixels[index] = pixel;
                 safePixels[index] = false;
+                slimeMask[index] = false;
 
                 changed = true;
             }
@@ -308,23 +401,23 @@ public class LeafDamage : MonoBehaviour
 
         if (changed)
         {
+            RefreshEdgeShading(minX, maxX, minY, maxY);
+
             damageTexture.SetPixels32(pixels);
             damageTexture.Apply(false, false);
 
             topologyPending = true;
         }
+
+        return changed;
     }
 
-    // ==========================================
-    // OPRAVA LISTU SLIZEM
-    // ==========================================
-
-    public void Repair(Vector2 worldPosition)
+    public bool Repair(Vector2 worldPosition)
     {
         if (damageTexture == null ||
             slimePixels == null ||
             leafVisual == null)
-            return;
+            return false;
 
         Transform visual = leafVisual.transform;
 
@@ -388,8 +481,12 @@ public class LeafDamage : MonoBehaviour
             {
                 int index = row + x;
 
-                // Opravujeme pouze puvodni plochu listu.
-                if (!originalPixels[index] || safePixels[index])
+                // Sliz pokladame pouze do puvodniho obrysu listu.
+                if (!originalPixels[index])
+                    continue;
+
+                // Na stejnem miste uz sliz je.
+                if (slimeMask[index])
                     continue;
 
                 float pixelX =
@@ -429,8 +526,6 @@ public class LeafDamage : MonoBehaviour
                 Color32 slimeColor =
                     slimePixels[slimeY * slimeTextureWidth + slimeX];
 
-                // Pruhledna mista obrazku vyplnime zakladni
-                // barvou slizu, aby oprava byla pruchozi.
                 if (slimeColor.a < 10)
                 {
                     slimeColor = new Color32(160, 255, 40, 255);
@@ -440,8 +535,11 @@ public class LeafDamage : MonoBehaviour
                     slimeColor.a = 255;
                 }
 
+                basePixels[index] = slimeColor;
                 pixels[index] = slimeColor;
+
                 safePixels[index] = true;
+                slimeMask[index] = true;
 
                 changed = true;
             }
@@ -449,16 +547,16 @@ public class LeafDamage : MonoBehaviour
 
         if (changed)
         {
+            RefreshEdgeShading(minX, maxX, minY, maxY);
+
             damageTexture.SetPixels32(pixels);
             damageTexture.Apply(false, false);
 
             topologyPending = true;
         }
-    }
 
-    // ==========================================
-    // DETEKCE ODTRZENYCH CASTI
-    // ==========================================
+        return changed;
+    }
 
     void CheckDetachedAreas()
     {
@@ -589,16 +687,17 @@ public class LeafDamage : MonoBehaviour
         floodQueue.Enqueue(index);
     }
 
-    // ==========================================
-    // ODSTRANENI ODTRZENYCH CASTI
-    // ==========================================
-
     void UpdateDetachedRegions()
     {
         if (detachedRegions.Count == 0)
             return;
 
         bool changed = false;
+
+        int minX = width;
+        int maxX = 0;
+        int minY = height;
+        int maxY = 0;
 
         for (int r = detachedRegions.Count - 1; r >= 0; r--)
         {
@@ -615,10 +714,19 @@ public class LeafDamage : MonoBehaviour
                     continue;
 
                 safePixels[index] = false;
+                slimeMask[index] = false;
 
                 Color32 pixel = pixels[index];
                 pixel.a = 0;
                 pixels[index] = pixel;
+
+                int x = index % width;
+                int y = index / width;
+
+                minX = Mathf.Min(minX, x);
+                maxX = Mathf.Max(maxX, x);
+                minY = Mathf.Min(minY, y);
+                maxY = Mathf.Max(maxY, y);
 
                 changed = true;
             }
@@ -631,14 +739,12 @@ public class LeafDamage : MonoBehaviour
 
         if (changed)
         {
+            RefreshEdgeShading(minX, maxX, minY, maxY);
+
             damageTexture.SetPixels32(pixels);
             damageTexture.Apply(false, false);
         }
     }
-
-    // ==========================================
-    // KONTROLA BEZPECNE PLOCHY
-    // ==========================================
 
     public bool IsSafeAt(Vector2 worldPosition)
     {
