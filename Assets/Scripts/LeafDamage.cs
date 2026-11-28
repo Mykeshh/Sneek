@@ -6,9 +6,6 @@ public class LeafDamage : MonoBehaviour
 {
     [Header("Reference")]
     public SpriteRenderer leafVisual;
-
-    // Už se nepoužívá k urèování hlavní èásti listu.
-    // Mùže zùstat pøiøazený v Inspectoru.
     public Transform leafAnchor;
 
     [Header("Kousani")]
@@ -16,7 +13,7 @@ public class LeafDamage : MonoBehaviour
 
     [Header("Odtrzeni listu")]
     public float warningDuration = 2f;
-    public float topologyCheckInterval = 0.25f;
+    public float topologyCheckInterval = 0.75f;
 
     private Texture2D damageTexture;
     private Sprite damagedSprite;
@@ -36,7 +33,7 @@ public class LeafDamage : MonoBehaviour
     private float topologyTimer;
     private bool topologyCheckPending;
 
-    private Queue<int> floodQueue = new Queue<int>();
+    private readonly Queue<int> floodQueue = new Queue<int>();
 
     private class DetachedRegion
     {
@@ -52,6 +49,7 @@ public class LeafDamage : MonoBehaviour
         if (leafVisual == null)
         {
             Debug.LogError("LeafDamage: Neni prirazen LeafVisual!");
+            enabled = false;
             return;
         }
 
@@ -60,6 +58,7 @@ public class LeafDamage : MonoBehaviour
         if (originalSprite == null)
         {
             Debug.LogError("LeafDamage: LeafVisual nema Sprite!");
+            enabled = false;
             return;
         }
 
@@ -72,14 +71,36 @@ public class LeafDamage : MonoBehaviour
 
         int pixelCount = textureWidth * textureHeight;
 
-        Color[] originalPixels = originalSprite.texture.GetPixels(
-            Mathf.RoundToInt(textureRect.x),
-            Mathf.RoundToInt(textureRect.y),
-            textureWidth,
-            textureHeight
-        );
+        // Unity 6: nacteme celou texturu.
+        // Následnì z ní vybereme pouze pixely našeho sprite.
+        Color32[] fullTexturePixels =
+            originalSprite.texture.GetPixels32();
+
+        int fullTextureWidth =
+            originalSprite.texture.width;
+
+        int startX = Mathf.RoundToInt(textureRect.x);
+        int startY = Mathf.RoundToInt(textureRect.y);
 
         pixelBuffer = new Color32[pixelCount];
+
+        for (int y = 0; y < textureHeight; y++)
+        {
+            int sourceStart =
+                (startY + y) * fullTextureWidth + startX;
+
+            int destinationStart =
+                y * textureWidth;
+
+            System.Array.Copy(
+                fullTexturePixels,
+                sourceStart,
+                pixelBuffer,
+                destinationStart,
+                textureWidth
+            );
+        }
+
         originalLeafPixels = new bool[pixelCount];
         safePixels = new bool[pixelCount];
 
@@ -88,12 +109,10 @@ public class LeafDamage : MonoBehaviour
 
         for (int i = 0; i < pixelCount; i++)
         {
-            pixelBuffer[i] = originalPixels[i];
+            bool isLeaf = pixelBuffer[i].a > 2;
 
-            originalLeafPixels[i] =
-                originalPixels[i].a > 0.01f;
-
-            safePixels[i] = originalLeafPixels[i];
+            originalLeafPixels[i] = isLeaf;
+            safePixels[i] = isLeaf;
 
             oldRegionOwners[i] = -1;
         }
@@ -111,7 +130,7 @@ public class LeafDamage : MonoBehaviour
         damageTexture.wrapMode = TextureWrapMode.Clamp;
 
         damageTexture.SetPixels32(pixelBuffer);
-        damageTexture.Apply();
+        damageTexture.Apply(false, false);
 
         Vector2 pivot = new Vector2(
             originalSprite.pivot.x / originalSprite.rect.width,
@@ -127,7 +146,7 @@ public class LeafDamage : MonoBehaviour
 
         leafVisual.sprite = damagedSprite;
 
-        topologyTimer = 0f;
+        topologyTimer = topologyCheckInterval;
     }
 
     void Update()
@@ -171,60 +190,83 @@ public class LeafDamage : MonoBehaviour
             (localPosition.y - bounds.min.y) * pixelsPerUnit
         );
 
-        Vector3 scale = visualTransform.lossyScale;
+        float scaleX = Mathf.Abs(visualTransform.lossyScale.x);
+        float scaleY = Mathf.Abs(visualTransform.lossyScale.y);
 
-        int radiusX = Mathf.CeilToInt(
-            biteRadius * pixelsPerUnit / Mathf.Abs(scale.x)
+        scaleX = Mathf.Max(scaleX, 0.0001f);
+        scaleY = Mathf.Max(scaleY, 0.0001f);
+
+        float radiusX = biteRadius * pixelsPerUnit / scaleX;
+        float radiusY = biteRadius * pixelsPerUnit / scaleY;
+
+        int minX = Mathf.Max(
+            0, Mathf.FloorToInt(centerX - radiusX)
         );
 
-        int radiusY = Mathf.CeilToInt(
-            biteRadius * pixelsPerUnit / Mathf.Abs(scale.y)
+        int maxX = Mathf.Min(
+            textureWidth - 1,
+            Mathf.CeilToInt(centerX + radiusX)
         );
+
+        int minY = Mathf.Max(
+            0, Mathf.FloorToInt(centerY - radiusY)
+        );
+
+        int maxY = Mathf.Min(
+            textureHeight - 1,
+            Mathf.CeilToInt(centerY + radiusY)
+        );
+
+        float radiusSquared = biteRadius * biteRadius;
 
         bool changed = false;
 
-        for (int x = centerX - radiusX; x <= centerX + radiusX; x++)
+        for (int y = minY; y <= maxY; y++)
         {
-            for (int y = centerY - radiusY; y <= centerY + radiusY; y++)
+            float pixelLocalY =
+                bounds.min.y + (y + 0.5f) / pixelsPerUnit;
+
+            float dy =
+                (pixelLocalY - localPosition.y) * scaleY;
+
+            float dySquared = dy * dy;
+
+            if (dySquared > radiusSquared)
+                continue;
+
+            int rowStart = y * textureWidth;
+
+            for (int x = minX; x <= maxX; x++)
             {
-                if (x < 0 || x >= textureWidth ||
-                    y < 0 || y >= textureHeight)
+                int index = rowStart + x;
+
+                if (!originalLeafPixels[index] ||
+                    !safePixels[index])
                     continue;
 
-                Vector3 pixelLocalPosition = new Vector3(
-                    bounds.min.x + (x + 0.5f) / pixelsPerUnit,
-                    bounds.min.y + (y + 0.5f) / pixelsPerUnit,
-                    0
-                );
+                float pixelLocalX =
+                    bounds.min.x + (x + 0.5f) / pixelsPerUnit;
 
-                Vector2 pixelWorldPosition =
-                    visualTransform.TransformPoint(pixelLocalPosition);
+                float dx =
+                    (pixelLocalX - localPosition.x) * scaleX;
 
-                if (Vector2.Distance(
-                    pixelWorldPosition,
-                    worldPosition
-                ) > biteRadius)
+                if (dx * dx + dySquared > radiusSquared)
                     continue;
 
-                int index = y * textureWidth + x;
+                Color32 pixel = pixelBuffer[index];
+                pixel.a = 0;
 
-                if (originalLeafPixels[index] && safePixels[index])
-                {
-                    Color32 pixel = pixelBuffer[index];
-                    pixel.a = 0;
+                pixelBuffer[index] = pixel;
+                safePixels[index] = false;
 
-                    pixelBuffer[index] = pixel;
-                    safePixels[index] = false;
-
-                    changed = true;
-                }
+                changed = true;
             }
         }
 
         if (changed)
         {
             damageTexture.SetPixels32(pixelBuffer);
-            damageTexture.Apply();
+            damageTexture.Apply(false, false);
 
             topologyCheckPending = true;
         }
@@ -232,7 +274,6 @@ public class LeafDamage : MonoBehaviour
 
     void CheckDetachedAreas()
     {
-        // Zapamatujeme si predchozi oblasti a jejich casovace.
         for (int i = 0; i < oldRegionOwners.Length; i++)
             oldRegionOwners[i] = -1;
 
@@ -251,7 +292,6 @@ public class LeafDamage : MonoBehaviour
         int bestBoundaryScore = -1;
         int bestArea = -1;
 
-        // Najdeme vsechny souvisle casti listu.
         for (int i = 0; i < safePixels.Length; i++)
         {
             if (!safePixels[i] || visited[i])
@@ -286,8 +326,6 @@ public class LeafDamage : MonoBehaviour
             int regionIndex = allRegions.Count;
             allRegions.Add(region);
 
-            // Hlavni cast urcujeme podle puvodniho vnejsiho obrysu.
-            // Pri shode rozhoduje velikost oblasti.
             if (boundaryScore > bestBoundaryScore ||
                 (boundaryScore == bestBoundaryScore &&
                  region.pixels.Count > bestArea))
@@ -301,8 +339,6 @@ public class LeafDamage : MonoBehaviour
         List<DetachedRegion> newRegions =
             new List<DetachedRegion>();
 
-        // Hlavni cast zachovame.
-        // Ostatni oddelene oblasti dostanou odpocet.
         for (int r = 0; r < allRegions.Count; r++)
         {
             if (r == mainRegionIndex)
@@ -333,8 +369,6 @@ public class LeafDamage : MonoBehaviour
         detachedRegions = newRegions;
     }
 
-    // Kontroluje, jestli pixel sousedi s puvodnim vnejsim
-    // pruhlednym okolim listu.
     bool TouchesOriginalOuterEdge(int index)
     {
         int x = index % textureWidth;
@@ -412,13 +446,14 @@ public class LeafDamage : MonoBehaviour
         if (textureChanged)
         {
             damageTexture.SetPixels32(pixelBuffer);
-            damageTexture.Apply();
+            damageTexture.Apply(false, false);
         }
     }
 
     public bool IsSafeAt(Vector2 worldPosition)
     {
-        if (damageTexture == null || damagedSprite == null ||
+        if (damageTexture == null ||
+            damagedSprite == null ||
             leafVisual == null)
             return false;
 

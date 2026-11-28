@@ -1218,9 +1218,7 @@ MonoBehaviour:
   recordStep: 0.05
   knockbackForce: 12
   knockbackDuration: 0.8
-  startingLives: 3
   fallDuration: 0.6
-  respawnDelay: 2
   unsafeBodyThreshold: 0.6
   fallCheckInterval: 0.1
   fallSampleSpacing: 0.15
@@ -1423,12 +1421,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e59e0dfc5f6afe94fb448ce8e0962f86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 2
+  speed: 3
   rotationSpeed: 360
   useWASD: 0
   biteKey: 256
-  eatingSpeedMultiplier: 0.8
-  biteInterval: 0.2
+  eatingSpeedMultiplier: 0.65
+  biteInterval: 0.3
   leafDamage: {fileID: 929098707}
   bitePositionAlongBody: 0.75
   bodyParts:
@@ -1437,13 +1435,11 @@ MonoBehaviour:
   - {fileID: 616887259}
   - {fileID: 1888542474}
   bodySpacing: 0.5
-  recordStep: 0.1
-  knockbackForce: 5
-  knockbackDuration: 0.4
-  startingLives: 3
+  recordStep: 0.05
+  knockbackForce: 8
+  knockbackDuration: 0.35
   fallDuration: 0.6
-  respawnDelay: 2
-  unsafeBodyThreshold: 0.9
+  unsafeBodyThreshold: 0.6
   fallCheckInterval: 0.1
   fallSampleSpacing: 0.15
 --- !u!1 &827742007
@@ -1587,12 +1583,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e59e0dfc5f6afe94fb448ce8e0962f86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 2
+  speed: 3
   rotationSpeed: 360
   useWASD: 1
   biteKey: 103
-  eatingSpeedMultiplier: 0.8
-  biteInterval: 0.2
+  eatingSpeedMultiplier: 0.65
+  biteInterval: 0.3
   leafDamage: {fileID: 929098707}
   bitePositionAlongBody: 0.75
   bodyParts:
@@ -1601,13 +1597,11 @@ MonoBehaviour:
   - {fileID: 1970754901}
   - {fileID: 862907032}
   bodySpacing: 0.5
-  recordStep: 0.1
-  knockbackForce: 5
-  knockbackDuration: 0.4
-  startingLives: 3
+  recordStep: 0.05
+  knockbackForce: 8
+  knockbackDuration: 0.35
   fallDuration: 0.6
-  respawnDelay: 2
-  unsafeBodyThreshold: 0.9
+  unsafeBodyThreshold: 0.6
   fallCheckInterval: 0.1
   fallSampleSpacing: 0.15
 --- !u!1 &862907031
