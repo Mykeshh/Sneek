@@ -1389,8 +1389,8 @@ MonoBehaviour:
   - {fileID: 1888542474}
   bodySpacing: 0.3
   recordStep: 0.01
-  knockbackForce: 12
-  knockbackDuration: 0.8
+  knockbackForce: 5
+  knockbackDuration: 0.4
   startingLives: 3
   fallDuration: 0.6
   respawnDelay: 2
@@ -1576,8 +1576,8 @@ MonoBehaviour:
   - {fileID: 2003732766}
   bodySpacing: 0.3
   recordStep: 0.01
-  knockbackForce: 12
-  knockbackDuration: 0.8
+  knockbackForce: 5
+  knockbackDuration: 0.4
   startingLives: 3
   fallDuration: 0.6
   respawnDelay: 2
@@ -1599,7 +1599,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &865742783
 Transform:
   m_ObjectHideFlags: 0
@@ -2197,13 +2197,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1238246698}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.2588191, w: 0.9659258}
-  m_LocalPosition: {x: 0, y: -0.48, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1130790737}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 30}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1238246700
 SpriteRenderer:
   serializedVersion: 2
@@ -2253,7 +2253,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 8937d34f9b31c9342b92eee3927eb66b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1c0dbd33199ffea4196609674ac476df, type: 3}
   m_Color: {r: 0.3224012, g: 0.5943396, b: 0.36320382, a: 1}
   m_FlipX: 0
   m_FlipY: 0
