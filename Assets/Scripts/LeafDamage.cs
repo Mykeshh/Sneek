@@ -13,6 +13,9 @@ public class LeafDamage : MonoBehaviour
     private Sprite damagedSprite;
     private Sprite originalSprite;
 
+    private Color[] originalPixels;
+    private bool[] originalLeafPixels;
+
     private int textureWidth;
     private int textureHeight;
     private float pixelsPerUnit;
@@ -35,19 +38,24 @@ public class LeafDamage : MonoBehaviour
 
         pixelsPerUnit = originalSprite.pixelsPerUnit;
 
-        // Získáme oblast pùvodního obrázku.
         Rect textureRect = originalSprite.textureRect;
 
         textureWidth = Mathf.RoundToInt(textureRect.width);
         textureHeight = Mathf.RoundToInt(textureRect.height);
 
-        // Vytvoøíme kopii pùvodních pixelù.
-        Color[] originalPixels = originalSprite.texture.GetPixels(
+        originalPixels = originalSprite.texture.GetPixels(
             Mathf.RoundToInt(textureRect.x),
             Mathf.RoundToInt(textureRect.y),
             textureWidth,
             textureHeight
         );
+
+        originalLeafPixels = new bool[originalPixels.Length];
+
+        for (int i = 0; i < originalPixels.Length; i++)
+        {
+            originalLeafPixels[i] = originalPixels[i].a > 0.01f;
+        }
 
         damageTexture = new Texture2D(
             textureWidth,
@@ -62,7 +70,6 @@ public class LeafDamage : MonoBehaviour
         damageTexture.SetPixels(originalPixels);
         damageTexture.Apply();
 
-        // Zachováme pùvodní pivot a Pixels Per Unit.
         Vector2 pivot = new Vector2(
             originalSprite.pivot.x / originalSprite.rect.width,
             originalSprite.pivot.y / originalSprite.rect.height
@@ -88,14 +95,14 @@ public class LeafDamage : MonoBehaviour
         Vector3 localPosition =
             visualTransform.InverseTransformPoint(worldPosition);
 
-        Bounds spriteBounds = damagedSprite.bounds;
+        Bounds bounds = damagedSprite.bounds;
 
         int centerX = Mathf.RoundToInt(
-            (localPosition.x - spriteBounds.min.x) * pixelsPerUnit
+            (localPosition.x - bounds.min.x) * pixelsPerUnit
         );
 
         int centerY = Mathf.RoundToInt(
-            (localPosition.y - spriteBounds.min.y) * pixelsPerUnit
+            (localPosition.y - bounds.min.y) * pixelsPerUnit
         );
 
         Vector3 scale = visualTransform.lossyScale;
@@ -117,8 +124,8 @@ public class LeafDamage : MonoBehaviour
                     continue;
 
                 Vector3 pixelLocalPosition = new Vector3(
-                    spriteBounds.min.x + (x + 0.5f) / pixelsPerUnit,
-                    spriteBounds.min.y + (y + 0.5f) / pixelsPerUnit,
+                    bounds.min.x + (x + 0.5f) / pixelsPerUnit,
+                    bounds.min.y + (y + 0.5f) / pixelsPerUnit,
                     0
                 );
 
@@ -128,11 +135,12 @@ public class LeafDamage : MonoBehaviour
                 if (Vector2.Distance(pixelWorldPosition, worldPosition) > biteRadius)
                     continue;
 
-                Color pixel = damageTexture.GetPixel(x, y);
+                int index = y * textureWidth + x;
 
-                // Prùhledné okolí listu necháme beze zmìny.
-                if (pixel.a > 0)
+                // Nikdy nekoušeme pùvodnì prùhledné okolí.
+                if (originalLeafPixels[index])
                 {
+                    Color pixel = damageTexture.GetPixel(x, y);
                     pixel.a = 0;
                     damageTexture.SetPixel(x, y, pixel);
                 }
@@ -140,5 +148,38 @@ public class LeafDamage : MonoBehaviour
         }
 
         damageTexture.Apply();
+    }
+
+    public bool IsHoleAt(Vector2 worldPosition)
+    {
+        if (damageTexture == null || damagedSprite == null)
+            return false;
+
+        Vector3 localPosition =
+            leafVisual.transform.InverseTransformPoint(worldPosition);
+
+        Bounds bounds = damagedSprite.bounds;
+
+        int x = Mathf.FloorToInt(
+            (localPosition.x - bounds.min.x) * pixelsPerUnit
+        );
+
+        int y = Mathf.FloorToInt(
+            (localPosition.y - bounds.min.y) * pixelsPerUnit
+        );
+
+        // Mimo obrázek listu = pád.
+        if (x < 0 || x >= textureWidth ||
+            y < 0 || y >= textureHeight)
+            return true;
+
+        int index = y * textureWidth + x;
+
+        // Pùvodnì prùhledné okolí = pád.
+        if (!originalLeafPixels[index])
+            return true;
+
+        // Vykousané místo = pád.
+        return damageTexture.GetPixel(x, y).a <= 0.01f;
     }
 }
