@@ -580,7 +580,7 @@ public class LeafDamage : MonoBehaviour
 
                 if (slimeColor.a < 10)
                 {
-                    slimeColor = new Color32(160, 255, 40, 255);
+                    slimeColor = new Color32(127, 143, 94, 255);
                 }
                 else
                 {

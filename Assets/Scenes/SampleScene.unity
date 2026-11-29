@@ -1495,8 +1495,8 @@ MonoBehaviour:
   - {fileID: 171385936}
   - {fileID: 1970754901}
   - {fileID: 862907032}
-  bodySpacing: 0.5
-  recordStep: 0.05
+  bodySpacing: 1
+  recordStep: 0.1
   knockbackForce: 8
   knockbackDuration: 0.35
   sinkDuration: 0.2
@@ -1715,6 +1715,7 @@ GameObject:
   m_Component:
   - component: {fileID: 879609550}
   - component: {fileID: 879609549}
+  - component: {fileID: 879609551}
   m_Layer: 0
   m_Name: kyticka 8
   m_TagString: Untagged
@@ -1796,6 +1797,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &879609551
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879609548}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: eed68fd4969e778448433a1cb1a35c3f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &929098705
 GameObject:
   m_ObjectHideFlags: 0
@@ -1842,9 +1865,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LeafDamage
   leafVisual: {fileID: 1238246700}
   biteMaskTexture: {fileID: 2800000, guid: 3a6d9cb98fa4d56418082515faffefd9, type: 3}
-  biteMaskWorldSize: 0.5
+  biteMaskWorldSize: 1
   biteMaskAlphaThreshold: 10
-  slimeSprite: {fileID: -2197706139619381612, guid: 4e28b06af05885044b24c9f92d188366, type: 3}
+  slimeSprite: {fileID: -156450593022720598, guid: 2df3b5cb0ddd0eb48907d2950c4049ac, type: 3}
   repairRadius: 1
   edgeWidthPixels: 2
   edgeDarkness: 1
@@ -1920,7 +1943,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 827742008}
@@ -1985,6 +2008,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1021213421}
   - component: {fileID: 1021213420}
+  - component: {fileID: 1021213422}
   m_Layer: 0
   m_Name: kyticka 7
   m_TagString: Untagged
@@ -2066,6 +2090,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1021213422
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021213419}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: eb03b61877a3b6f48825f39b99ace2e0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1105571886
 GameObject:
   m_ObjectHideFlags: 0
@@ -2076,6 +2122,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1105571888}
   - component: {fileID: 1105571887}
+  - component: {fileID: 1105571889}
   m_Layer: 0
   m_Name: kyticka 6
   m_TagString: Untagged
@@ -2151,12 +2198,34 @@ Transform:
   m_GameObject: {fileID: 1105571886}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 31.637474, y: 7.608032, z: 0}
+  m_LocalPosition: {x: 27.404543, y: 13.82515, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1105571889
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105571886}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: eed68fd4969e778448433a1cb1a35c3f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1130790735
 GameObject:
   m_ObjectHideFlags: 0
@@ -2422,6 +2491,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1356252193}
   - component: {fileID: 1356252192}
+  - component: {fileID: 1356252194}
   m_Layer: 0
   m_Name: kyticka 8 (1)
   m_TagString: Untagged
@@ -2503,6 +2573,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1356252194
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1356252191}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: eed68fd4969e778448433a1cb1a35c3f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1392314978
 GameObject:
   m_ObjectHideFlags: 0
@@ -2513,6 +2605,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1392314980}
   - component: {fileID: 1392314979}
+  - component: {fileID: 1392314981}
   m_Layer: 0
   m_Name: kyticka 4
   m_TagString: Untagged
@@ -2588,12 +2681,34 @@ Transform:
   m_GameObject: {fileID: 1392314978}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -28.021755, y: -13.724728, z: 0}
+  m_LocalPosition: {x: 20.789225, y: 17.625414, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1392314981
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1392314978}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 06c4d01fdb737f14ca81958d325335ac, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1770557599
 GameObject:
   m_ObjectHideFlags: 0
@@ -2604,6 +2719,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1770557601}
   - component: {fileID: 1770557600}
+  - component: {fileID: 1770557602}
   m_Layer: 0
   m_Name: kyticka 9
   m_TagString: Untagged
@@ -2685,6 +2801,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1770557602
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770557599}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: eed68fd4969e778448433a1cb1a35c3f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1782052497
 GameObject:
   m_ObjectHideFlags: 0
@@ -2695,6 +2833,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1782052499}
   - component: {fileID: 1782052498}
+  - component: {fileID: 1782052500}
   m_Layer: 0
   m_Name: kyticka 11
   m_TagString: Untagged
@@ -2770,12 +2909,34 @@ Transform:
   m_GameObject: {fileID: 1782052497}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20.373917, y: 19.056236, z: 0}
+  m_LocalPosition: {x: -28.966185, y: -14.410374, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1782052500
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782052497}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 06c4d01fdb737f14ca81958d325335ac, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1794056138
 GameObject:
   m_ObjectHideFlags: 0
@@ -3186,7 +3347,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1935212699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3238,7 +3399,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -8, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 759893609}
@@ -3500,6 +3661,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2061822851}
   - component: {fileID: 2061822850}
+  - component: {fileID: 2061822852}
   m_Layer: 0
   m_Name: kyticka 3
   m_TagString: Untagged
@@ -3575,12 +3737,34 @@ Transform:
   m_GameObject: {fileID: 2061822849}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 27.759857, y: 14.440025, z: 0}
+  m_LocalPosition: {x: 32.257347, y: 8.752026, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &2061822852
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2061822849}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 06c4d01fdb737f14ca81958d325335ac, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
