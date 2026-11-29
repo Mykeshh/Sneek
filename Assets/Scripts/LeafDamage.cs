@@ -33,6 +33,15 @@ public class LeafDamage : MonoBehaviour
     public float warningDuration = 2f;
     public float topologyCheckInterval = 0.75f;
 
+    [Header("Padani odtrzenych casti")]
+    [Min(0f)] public float fallingInitialSpeed = 0.5f;
+    [Min(0f)] public float fallingAcceleration = 2f;
+    [Min(0f)] public float fallingMaxSpeed = 7f;
+    [Min(0f)] public float fallingSideSpeed = 0.2f;
+    [Min(0f)] public float fallingRotationSpeed = 25f;
+    [Min(0f)] public float fallingCleanupMargin = 0.25f;
+    [Min(1f)] public float fallingFallbackLifetime = 10f;
+
     private Texture2D damageTexture;
     private Sprite damagedSprite;
 
@@ -75,6 +84,21 @@ public class LeafDamage : MonoBehaviour
 
     private Vector2Int[] edgeOffsets;
     private int[] edgeDistancesSquared;
+
+    private Camera mainCamera;
+
+    private class FallingPiece
+    {
+        public GameObject gameObject;
+        public Texture2D texture;
+        public Sprite sprite;
+        public Vector2 velocity;
+        public float angularVelocity;
+        public float age;
+    }
+
+    private readonly List<FallingPiece> fallingPieces =
+        new List<FallingPiece>();
 
     private void Start()
     {
@@ -233,6 +257,7 @@ public class LeafDamage : MonoBehaviour
         leafVisual.sprite = damagedSprite;
 
         PrepareEdgeOffsets();
+        mainCamera = Camera.main;
 
         topologyTimer = topologyCheckInterval;
     }
@@ -288,6 +313,7 @@ public class LeafDamage : MonoBehaviour
             return;
 
         UpdateDetachedRegions();
+        UpdateFallingPieces();
 
         if (!topologyPending)
             return;
@@ -827,6 +853,10 @@ public class LeafDamage : MonoBehaviour
             if (region.remainingTime > 0f)
                 continue;
 
+            // Nejdøív vytvoøíme samostatný obrázek odtržené oblasti.
+            // Kopírujeme aktuální pixely, takže se zachová i položený sliz.
+            CreateFallingPiece(region);
+
             foreach (int index in region.pixels)
             {
                 if (!safePixels[index])
@@ -861,6 +891,199 @@ public class LeafDamage : MonoBehaviour
             RefreshEdgeShading(minX, maxX, minY, maxY);
             textureDirty = true;
         }
+    }
+
+
+    private void CreateFallingPiece(DetachedRegion region)
+    {
+        if (region == null || region.pixels.Count == 0 || leafVisual == null)
+            return;
+
+        int minX = width;
+        int minY = height;
+        int maxX = -1;
+        int maxY = -1;
+
+        // Hranice poèítáme pouze z pixelù, které jsou v okamžiku utržení stále bezpeèné.
+        foreach (int index in region.pixels)
+        {
+            if (!safePixels[index] || pixels[index].a == 0)
+                continue;
+
+            int x = index % width;
+            int y = index / width;
+
+            minX = Mathf.Min(minX, x);
+            minY = Mathf.Min(minY, y);
+            maxX = Mathf.Max(maxX, x);
+            maxY = Mathf.Max(maxY, y);
+        }
+
+        if (maxX < minX || maxY < minY)
+            return;
+
+        int pieceWidth = maxX - minX + 1;
+        int pieceHeight = maxY - minY + 1;
+        Color32[] piecePixels = new Color32[pieceWidth * pieceHeight];
+
+        // Nová textura má prùhledné pozadí a pøesný nepravidelný tvar oblasti.
+        foreach (int index in region.pixels)
+        {
+            if (!safePixels[index])
+                continue;
+
+            int sourceX = index % width;
+            int sourceY = index / width;
+            int targetX = sourceX - minX;
+            int targetY = sourceY - minY;
+
+            piecePixels[targetY * pieceWidth + targetX] = pixels[index];
+        }
+
+        Texture2D pieceTexture = new Texture2D(
+            pieceWidth,
+            pieceHeight,
+            TextureFormat.RGBA32,
+            false
+        );
+
+        pieceTexture.name = "FallingLeafTexture";
+        pieceTexture.filterMode = damageTexture.filterMode;
+        pieceTexture.wrapMode = TextureWrapMode.Clamp;
+        pieceTexture.SetPixels32(piecePixels);
+        pieceTexture.Apply(false, false);
+
+        Sprite pieceSprite = Sprite.Create(
+            pieceTexture,
+            new Rect(0, 0, pieceWidth, pieceHeight),
+            new Vector2(0.5f, 0.5f),
+            damagePixelsPerUnit
+        );
+
+        pieceSprite.name = "FallingLeafPiece";
+
+        GameObject pieceObject = new GameObject("FallingLeafPiece");
+        pieceObject.transform.SetParent(leafVisual.transform, false);
+
+        float centerLocalX = damagedSprite.bounds.min.x +
+            (minX + pieceWidth * 0.5f) / damagePixelsPerUnit;
+        float centerLocalY = damagedSprite.bounds.min.y +
+            (minY + pieceHeight * 0.5f) / damagePixelsPerUnit;
+
+        if (leafVisual.flipX)
+            centerLocalX = -centerLocalX;
+        if (leafVisual.flipY)
+            centerLocalY = -centerLocalY;
+
+        pieceObject.transform.localPosition =
+            new Vector3(centerLocalX, centerLocalY, 0f);
+        pieceObject.transform.localRotation = Quaternion.identity;
+        pieceObject.transform.localScale = Vector3.one;
+
+        SpriteRenderer pieceRenderer =
+            pieceObject.AddComponent<SpriteRenderer>();
+
+        pieceRenderer.sprite = pieceSprite;
+        pieceRenderer.color = leafVisual.color;
+        pieceRenderer.sharedMaterial = leafVisual.sharedMaterial;
+        pieceRenderer.sortingLayerID = leafVisual.sortingLayerID;
+        pieceRenderer.sortingOrder = leafVisual.sortingOrder - 1;
+        pieceRenderer.flipX = leafVisual.flipX;
+        pieceRenderer.flipY = leafVisual.flipY;
+        pieceRenderer.maskInteraction = leafVisual.maskInteraction;
+
+        FallingPiece fallingPiece = new FallingPiece();
+        fallingPiece.gameObject = pieceObject;
+        fallingPiece.texture = pieceTexture;
+        fallingPiece.sprite = pieceSprite;
+        fallingPiece.velocity = new Vector2(
+            Random.Range(-fallingSideSpeed, fallingSideSpeed),
+            -fallingInitialSpeed
+        );
+        fallingPiece.angularVelocity =
+            Random.Range(-fallingRotationSpeed, fallingRotationSpeed);
+
+        fallingPieces.Add(fallingPiece);
+    }
+
+    private void UpdateFallingPieces()
+    {
+        if (fallingPieces.Count == 0)
+            return;
+
+        float deltaTime = Time.deltaTime;
+
+        for (int i = fallingPieces.Count - 1; i >= 0; i--)
+        {
+            FallingPiece piece = fallingPieces[i];
+
+            if (piece.gameObject == null)
+            {
+                ReleaseFallingPiece(piece);
+                fallingPieces.RemoveAt(i);
+                continue;
+            }
+
+            piece.age += deltaTime;
+            piece.velocity.y -= fallingAcceleration * deltaTime;
+            piece.velocity.y = Mathf.Max(-fallingMaxSpeed, piece.velocity.y);
+
+            Transform pieceTransform = piece.gameObject.transform;
+            pieceTransform.localPosition +=
+                (Vector3)(piece.velocity * deltaTime);
+            pieceTransform.Rotate(
+                0f,
+                0f,
+                piece.angularVelocity * deltaTime,
+                Space.Self
+            );
+
+            bool shouldRemove = piece.age >= fallingFallbackLifetime;
+
+            if (!shouldRemove && mainCamera != null)
+            {
+                Vector3 viewportPosition =
+                    mainCamera.WorldToViewportPoint(pieceTransform.position);
+
+                shouldRemove = viewportPosition.z < 0f ||
+                    viewportPosition.y < -fallingCleanupMargin;
+            }
+
+            if (shouldRemove)
+            {
+                ReleaseFallingPiece(piece);
+                fallingPieces.RemoveAt(i);
+            }
+        }
+    }
+
+    private void ReleaseFallingPiece(FallingPiece piece)
+    {
+        if (piece == null)
+            return;
+
+        if (piece.gameObject != null)
+            Destroy(piece.gameObject);
+
+        if (piece.sprite != null)
+            Destroy(piece.sprite);
+
+        if (piece.texture != null)
+            Destroy(piece.texture);
+    }
+
+    private void OnDestroy()
+    {
+        for (int i = fallingPieces.Count - 1; i >= 0; i--)
+            ReleaseFallingPiece(fallingPieces[i]);
+
+        fallingPieces.Clear();
+
+        if (damagedSprite != null)
+            Destroy(damagedSprite);
+
+        if (damageTexture != null)
+            Destroy(damageTexture);
     }
 
     public bool IsSafeAt(Vector2 worldPosition)

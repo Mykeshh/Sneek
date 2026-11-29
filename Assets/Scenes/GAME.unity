@@ -1654,6 +1654,13 @@ MonoBehaviour:
   damageResolutionScale: 0.5
   warningDuration: 2
   topologyCheckInterval: 0.25
+  fallingInitialSpeed: 1
+  fallingAcceleration: 10
+  fallingMaxSpeed: 20
+  fallingSideSpeed: 5
+  fallingRotationSpeed: 25
+  fallingCleanupMargin: 0.25
+  fallingFallbackLifetime: 10
 --- !u!1 &967475141
 GameObject:
   m_ObjectHideFlags: 0
