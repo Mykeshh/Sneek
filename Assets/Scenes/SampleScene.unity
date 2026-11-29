@@ -1483,7 +1483,7 @@ MonoBehaviour:
   useWASD: 1
   biteKey: 103
   eatingSpeedMultiplier: 0.65
-  biteInterval: 0.12
+  biteInterval: 0.2
   leafDamage: {fileID: 929098707}
   bitePositionAlongBody: 0.8
   secondsToEarnPatch: 2.5
@@ -1522,7 +1522,7 @@ MonoBehaviour:
   leafDamage: {fileID: 929098707}
   snakeMovement: {fileID: 827742011}
   repairKey: 104
-  repairDistance: 0.6
+  repairDistance: 1
 --- !u!1 &862907031
 GameObject:
   m_ObjectHideFlags: 0

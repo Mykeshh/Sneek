@@ -35,9 +35,10 @@ public class SlimeRepairInput : MonoBehaviour
                 return;
             }
 
+            // Pokladani zaplaty pred hlavu podle lokalni osy X.
             Vector2 repairPosition =
                 (Vector2)transform.position +
-                (Vector2)transform.up * repairDistance;
+                (Vector2)transform.right * repairDistance;
 
             bool repairSuccessful = leafDamage.Repair(repairPosition);
 
