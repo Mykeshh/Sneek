@@ -6,19 +6,16 @@ public class SnakeOwner : MonoBehaviour
     public SnakeMovement movement;
     public Transform head;
 
-    void Awake()
+    private void Awake()
     {
         if (movement == null)
             movement = GetComponentInChildren<SnakeMovement>();
 
-        if (movement != null)
+        if (head == null && movement != null)
             head = movement.transform;
     }
 
-    public void ApplyKnockback(
-        Vector2 direction,
-        float force,
-        float duration)
+    public void ApplyKnockback(Vector2 direction, float force, float duration)
     {
         if (movement != null)
             movement.ApplyKnockback(direction, force, duration);

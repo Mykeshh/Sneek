@@ -9,8 +9,6 @@ public class LeafDamage : MonoBehaviour
 
     [Header("Maska kousnuti")]
     public Texture2D biteMaskTexture;
-
-    [Tooltip("Sirka a vyska kousnuti ve svetovych jednotkach.")]
     public float biteMaskWorldSize = 0.7f;
 
     [Range(0, 255)]
@@ -53,6 +51,7 @@ public class LeafDamage : MonoBehaviour
     private bool[] safePixels;
     private bool[] slimeMask;
     private bool[] visited;
+
     private int[] oldRegionOwners;
 
     private int width;
@@ -61,19 +60,23 @@ public class LeafDamage : MonoBehaviour
 
     private float topologyTimer;
     private bool topologyPending;
+    private bool textureDirty;
 
     private readonly Queue<int> floodQueue = new Queue<int>();
 
     private class DetachedRegion
     {
-        public List<int> pixels = new List<int>();
+        public readonly List<int> pixels = new List<int>();
         public float remainingTime;
     }
 
     private List<DetachedRegion> detachedRegions =
         new List<DetachedRegion>();
 
-    void Start()
+    private Vector2Int[] edgeOffsets;
+    private int[] edgeDistancesSquared;
+
+    private void Start()
     {
         if (leafVisual == null || leafVisual.sprite == null)
         {
@@ -82,7 +85,6 @@ public class LeafDamage : MonoBehaviour
             return;
         }
 
-        // Nacteni PNG masky kousnuti.
         if (biteMaskTexture == null)
         {
             Debug.LogError("LeafDamage: Prirad Bite Mask Texture v Inspectoru!");
@@ -133,11 +135,13 @@ public class LeafDamage : MonoBehaviour
         int sourceHeight = Mathf.RoundToInt(rect.height);
 
         width = Mathf.Max(
-            1, Mathf.RoundToInt(sourceWidth * damageResolutionScale)
+            1,
+            Mathf.RoundToInt(sourceWidth * damageResolutionScale)
         );
 
         height = Mathf.Max(
-            1, Mathf.RoundToInt(sourceHeight * damageResolutionScale)
+            1,
+            Mathf.RoundToInt(sourceHeight * damageResolutionScale)
         );
 
         damagePixelsPerUnit =
@@ -164,6 +168,9 @@ public class LeafDamage : MonoBehaviour
                     )
                 );
 
+            int sourceRow = sourceY * textureWidth;
+            int targetRow = y * width;
+
             for (int x = 0; x < width; x++)
             {
                 int sourceX = startX +
@@ -174,8 +181,8 @@ public class LeafDamage : MonoBehaviour
                         )
                     );
 
-                pixels[y * width + x] =
-                    sourcePixels[sourceY * textureWidth + sourceX];
+                pixels[targetRow + x] =
+                    sourcePixels[sourceRow + sourceX];
             }
         }
 
@@ -225,86 +232,142 @@ public class LeafDamage : MonoBehaviour
 
         leafVisual.sprite = damagedSprite;
 
+        PrepareEdgeOffsets();
+
         topologyTimer = topologyCheckInterval;
     }
 
-    void Update()
+    private void PrepareEdgeOffsets()
+    {
+        int radius = Mathf.Max(1, edgeWidthPixels);
+        int radiusSquared = radius * radius;
+
+        List<Vector2Int> offsets = new List<Vector2Int>();
+        List<int> distances = new List<int>();
+
+        for (int y = -radius; y <= radius; y++)
+        {
+            for (int x = -radius; x <= radius; x++)
+            {
+                int distanceSquared = x * x + y * y;
+
+                if (distanceSquared == 0 ||
+                    distanceSquared > radiusSquared)
+                    continue;
+
+                offsets.Add(new Vector2Int(x, y));
+                distances.Add(distanceSquared);
+            }
+        }
+
+        // Serazeni od nejblizsich sousedu.
+        for (int i = 0; i < distances.Count - 1; i++)
+        {
+            for (int j = i + 1; j < distances.Count; j++)
+            {
+                if (distances[j] < distances[i])
+                {
+                    int tempDistance = distances[i];
+                    distances[i] = distances[j];
+                    distances[j] = tempDistance;
+
+                    Vector2Int tempOffset = offsets[i];
+                    offsets[i] = offsets[j];
+                    offsets[j] = tempOffset;
+                }
+            }
+        }
+
+        edgeOffsets = offsets.ToArray();
+        edgeDistancesSquared = distances.ToArray();
+    }
+
+    private void Update()
     {
         if (damageTexture == null)
             return;
 
         UpdateDetachedRegions();
 
-        if (topologyPending)
+        if (!topologyPending)
+            return;
+
+        topologyTimer -= Time.deltaTime;
+
+        if (topologyTimer <= 0f)
         {
-            topologyTimer -= Time.deltaTime;
+            topologyTimer = topologyCheckInterval;
+            topologyPending = false;
 
-            if (topologyTimer <= 0f)
-            {
-                topologyTimer = topologyCheckInterval;
-                topologyPending = false;
-
-                CheckDetachedAreas();
-            }
+            CheckDetachedAreas();
         }
     }
 
-    void RefreshEdgeShading(
-        int minX, int maxX,
-        int minY, int maxY)
+    private void LateUpdate()
     {
-        int searchRadius = Mathf.Max(1, edgeWidthPixels);
+        // Vsechny zmeny pixelu z tohoto snimku nahrajeme najednou.
+        if (!textureDirty || damageTexture == null)
+            return;
 
-        int startX = Mathf.Max(0, minX - searchRadius);
-        int endX = Mathf.Min(width - 1, maxX + searchRadius);
+        damageTexture.SetPixels32(pixels);
+        damageTexture.Apply(false, false);
 
-        int startY = Mathf.Max(0, minY - searchRadius);
-        int endY = Mathf.Min(height - 1, maxY + searchRadius);
+        textureDirty = false;
+    }
 
-        int radiusSquared = searchRadius * searchRadius;
+    private void RefreshEdgeShading(
+        int minX,
+        int maxX,
+        int minY,
+        int maxY)
+    {
+        int radius = Mathf.Max(1, edgeWidthPixels);
+
+        int startX = Mathf.Max(0, minX - radius);
+        int endX = Mathf.Min(width - 1, maxX + radius);
+
+        int startY = Mathf.Max(0, minY - radius);
+        int endY = Mathf.Min(height - 1, maxY + radius);
 
         for (int y = startY; y <= endY; y++)
         {
+            int row = y * width;
+
             for (int x = startX; x <= endX; x++)
             {
-                int index = y * width + x;
+                int index = row + x;
 
                 if (!originalPixels[index] || !safePixels[index])
                     continue;
 
                 Color32 original = basePixels[index];
 
-                int nearestDistanceSquared = radiusSquared + 1;
+                int nearestDistanceSquared = -1;
 
-                for (int oy = -searchRadius; oy <= searchRadius; oy++)
+                for (int n = 0; n < edgeOffsets.Length; n++)
                 {
-                    for (int ox = -searchRadius; ox <= searchRadius; ox++)
+                    Vector2Int offset = edgeOffsets[n];
+
+                    int nx = x + offset.x;
+                    int ny = y + offset.y;
+
+                    if (nx < 0 || nx >= width ||
+                        ny < 0 || ny >= height)
+                        continue;
+
+                    int neighborIndex = ny * width + nx;
+
+                    if (originalPixels[neighborIndex] &&
+                        !safePixels[neighborIndex])
                     {
-                        int distanceSquared = ox * ox + oy * oy;
+                        nearestDistanceSquared =
+                            edgeDistancesSquared[n];
 
-                        if (distanceSquared == 0 ||
-                            distanceSquared > radiusSquared ||
-                            distanceSquared >= nearestDistanceSquared)
-                            continue;
-
-                        int nx = x + ox;
-                        int ny = y + oy;
-
-                        if (nx < 0 || nx >= width ||
-                            ny < 0 || ny >= height)
-                            continue;
-
-                        int neighborIndex = ny * width + nx;
-
-                        if (originalPixels[neighborIndex] &&
-                            !safePixels[neighborIndex])
-                        {
-                            nearestDistanceSquared = distanceSquared;
-                        }
+                        break;
                     }
                 }
 
-                if (nearestDistanceSquared > radiusSquared)
+                if (nearestDistanceSquared < 0)
                 {
                     pixels[index] = original;
                     continue;
@@ -313,7 +376,7 @@ public class LeafDamage : MonoBehaviour
                 float distance = Mathf.Sqrt(nearestDistanceSquared);
 
                 float strength = edgeDarkness *
-                    (1f - (distance - 1f) / searchRadius);
+                    (1f - (distance - 1f) / radius);
 
                 strength = Mathf.Clamp01(strength);
 
@@ -358,11 +421,13 @@ public class LeafDamage : MonoBehaviour
         );
 
         float scaleX = Mathf.Max(
-            0.0001f, Mathf.Abs(visual.lossyScale.x)
+            0.0001f,
+            Mathf.Abs(visual.lossyScale.x)
         );
 
         float scaleY = Mathf.Max(
-            0.0001f, Mathf.Abs(visual.lossyScale.y)
+            0.0001f,
+            Mathf.Abs(visual.lossyScale.y)
         );
 
         float halfSize = biteMaskWorldSize * 0.5f;
@@ -374,19 +439,23 @@ public class LeafDamage : MonoBehaviour
             halfSize * damagePixelsPerUnit / scaleY;
 
         int minX = Mathf.Max(
-            0, Mathf.FloorToInt(centerX - radiusX)
+            0,
+            Mathf.FloorToInt(centerX - radiusX)
         );
 
         int maxX = Mathf.Min(
-            width - 1, Mathf.CeilToInt(centerX + radiusX)
+            width - 1,
+            Mathf.CeilToInt(centerX + radiusX)
         );
 
         int minY = Mathf.Max(
-            0, Mathf.FloorToInt(centerY - radiusY)
+            0,
+            Mathf.FloorToInt(centerY - radiusY)
         );
 
         int maxY = Mathf.Min(
-            height - 1, Mathf.CeilToInt(centerY + radiusY)
+            height - 1,
+            Mathf.CeilToInt(centerY + radiusY)
         );
 
         bool changed = false;
@@ -410,6 +479,7 @@ public class LeafDamage : MonoBehaviour
             );
 
             int row = y * width;
+            int maskRow = maskY * biteMaskWidth;
 
             for (int x = minX; x <= maxX; x++)
             {
@@ -435,10 +505,8 @@ public class LeafDamage : MonoBehaviour
                 );
 
                 Color32 maskPixel =
-                    biteMaskPixels[maskY * biteMaskWidth + maskX];
+                    biteMaskPixels[maskRow + maskX];
 
-                // Pouzivame pouze pruhlednost PNG.
-                // Barva masky se ve hre nikdy nevykresluje.
                 if (maskPixel.a <= biteMaskAlphaThreshold)
                     continue;
 
@@ -457,9 +525,7 @@ public class LeafDamage : MonoBehaviour
         {
             RefreshEdgeShading(minX, maxX, minY, maxY);
 
-            damageTexture.SetPixels32(pixels);
-            damageTexture.Apply(false, false);
-
+            textureDirty = true;
             topologyPending = true;
         }
 
@@ -491,11 +557,13 @@ public class LeafDamage : MonoBehaviour
         );
 
         float scaleX = Mathf.Max(
-            0.0001f, Mathf.Abs(visual.lossyScale.x)
+            0.0001f,
+            Mathf.Abs(visual.lossyScale.x)
         );
 
         float scaleY = Mathf.Max(
-            0.0001f, Mathf.Abs(visual.lossyScale.y)
+            0.0001f,
+            Mathf.Abs(visual.lossyScale.y)
         );
 
         float radiusX =
@@ -505,19 +573,23 @@ public class LeafDamage : MonoBehaviour
             repairRadius * damagePixelsPerUnit / scaleY;
 
         int minX = Mathf.Max(
-            0, Mathf.FloorToInt(centerX - radiusX)
+            0,
+            Mathf.FloorToInt(centerX - radiusX)
         );
 
         int maxX = Mathf.Min(
-            width - 1, Mathf.CeilToInt(centerX + radiusX)
+            width - 1,
+            Mathf.CeilToInt(centerX + radiusX)
         );
 
         int minY = Mathf.Max(
-            0, Mathf.FloorToInt(centerY - radiusY)
+            0,
+            Mathf.FloorToInt(centerY - radiusY)
         );
 
         int maxY = Mathf.Min(
-            height - 1, Mathf.CeilToInt(centerY + radiusY)
+            height - 1,
+            Mathf.CeilToInt(centerY + radiusY)
         );
 
         bool changed = false;
@@ -527,40 +599,45 @@ public class LeafDamage : MonoBehaviour
         int slimeWidth = Mathf.RoundToInt(slimeRect.width);
         int slimeHeight = Mathf.RoundToInt(slimeRect.height);
 
+        float radiusSquared = repairRadius * repairRadius;
+        float inverseDiameter = 1f / (2f * repairRadius);
+
         for (int y = minY; y <= maxY; y++)
         {
             int row = y * width;
+
+            float pixelY =
+                bounds.min.y + (y + 0.5f) / damagePixelsPerUnit;
+
+            float dy = (pixelY - localPosition.y) * scaleY;
+
+            int slimeY = Mathf.Clamp(
+                slimeStartY + Mathf.FloorToInt(
+                    Mathf.Clamp01(dy * inverseDiameter + 0.5f) * slimeHeight
+                ),
+                slimeStartY,
+                slimeStartY + slimeHeight - 1
+            );
+
+            int slimeRow = slimeY * slimeTextureWidth;
 
             for (int x = minX; x <= maxX; x++)
             {
                 int index = row + x;
 
-                if (!originalPixels[index])
-                    continue;
-
-                if (slimeMask[index])
+                if (!originalPixels[index] || slimeMask[index])
                     continue;
 
                 float pixelX =
                     bounds.min.x + (x + 0.5f) / damagePixelsPerUnit;
 
-                float pixelY =
-                    bounds.min.y + (y + 0.5f) / damagePixelsPerUnit;
-
                 float dx = (pixelX - localPosition.x) * scaleX;
-                float dy = (pixelY - localPosition.y) * scaleY;
 
-                float distanceSquared = dx * dx + dy * dy;
-
-                if (distanceSquared > repairRadius * repairRadius)
+                if (dx * dx + dy * dy > radiusSquared)
                     continue;
 
                 float u = Mathf.Clamp01(
-                    dx / (2f * repairRadius) + 0.5f
-                );
-
-                float v = Mathf.Clamp01(
-                    dy / (2f * repairRadius) + 0.5f
+                    dx * inverseDiameter + 0.5f
                 );
 
                 int slimeX = Mathf.Clamp(
@@ -569,23 +646,13 @@ public class LeafDamage : MonoBehaviour
                     slimeStartX + slimeWidth - 1
                 );
 
-                int slimeY = Mathf.Clamp(
-                    slimeStartY + Mathf.FloorToInt(v * slimeHeight),
-                    slimeStartY,
-                    slimeStartY + slimeHeight - 1
-                );
-
                 Color32 slimeColor =
-                    slimePixels[slimeY * slimeTextureWidth + slimeX];
+                    slimePixels[slimeRow + slimeX];
 
                 if (slimeColor.a < 10)
-                {
                     slimeColor = new Color32(127, 143, 94, 255);
-                }
                 else
-                {
                     slimeColor.a = 255;
-                }
 
                 basePixels[index] = slimeColor;
                 pixels[index] = slimeColor;
@@ -601,16 +668,14 @@ public class LeafDamage : MonoBehaviour
         {
             RefreshEdgeShading(minX, maxX, minY, maxY);
 
-            damageTexture.SetPixels32(pixels);
-            damageTexture.Apply(false, false);
-
+            textureDirty = true;
             topologyPending = true;
         }
 
         return changed;
     }
 
-    void CheckDetachedAreas()
+    private void CheckDetachedAreas()
     {
         for (int i = 0; i < oldRegionOwners.Length; i++)
             oldRegionOwners[i] = -1;
@@ -706,7 +771,7 @@ public class LeafDamage : MonoBehaviour
         detachedRegions = newRegions;
     }
 
-    bool TouchesOriginalOuterEdge(int index)
+    private bool TouchesOriginalOuterEdge(int index)
     {
         int x = index % width;
         int y = index / width;
@@ -717,7 +782,7 @@ public class LeafDamage : MonoBehaviour
                IsOutsideOriginal(x, y + 1);
     }
 
-    bool IsOutsideOriginal(int x, int y)
+    private bool IsOutsideOriginal(int x, int y)
     {
         if (x < 0 || x >= width || y < 0 || y >= height)
             return true;
@@ -725,7 +790,7 @@ public class LeafDamage : MonoBehaviour
         return !originalPixels[y * width + x];
     }
 
-    void AddNeighbor(int x, int y)
+    private void AddNeighbor(int x, int y)
     {
         if (x < 0 || x >= width || y < 0 || y >= height)
             return;
@@ -739,7 +804,7 @@ public class LeafDamage : MonoBehaviour
         floodQueue.Enqueue(index);
     }
 
-    void UpdateDetachedRegions()
+    private void UpdateDetachedRegions()
     {
         if (detachedRegions.Count == 0)
             return;
@@ -747,15 +812,17 @@ public class LeafDamage : MonoBehaviour
         bool changed = false;
 
         int minX = width;
-        int maxX = 0;
+        int maxX = -1;
         int minY = height;
-        int maxY = 0;
+        int maxY = -1;
+
+        float deltaTime = Time.deltaTime;
 
         for (int r = detachedRegions.Count - 1; r >= 0; r--)
         {
             DetachedRegion region = detachedRegions[r];
 
-            region.remainingTime -= Time.deltaTime;
+            region.remainingTime -= deltaTime;
 
             if (region.remainingTime > 0f)
                 continue;
@@ -792,9 +859,7 @@ public class LeafDamage : MonoBehaviour
         if (changed)
         {
             RefreshEdgeShading(minX, maxX, minY, maxY);
-
-            damageTexture.SetPixels32(pixels);
-            damageTexture.Apply(false, false);
+            textureDirty = true;
         }
     }
 
@@ -811,13 +876,11 @@ public class LeafDamage : MonoBehaviour
         Bounds bounds = damagedSprite.bounds;
 
         int x = Mathf.FloorToInt(
-            (localPosition.x - bounds.min.x) *
-            damagePixelsPerUnit
+            (localPosition.x - bounds.min.x) * damagePixelsPerUnit
         );
 
         int y = Mathf.FloorToInt(
-            (localPosition.y - bounds.min.y) *
-            damagePixelsPerUnit
+            (localPosition.y - bounds.min.y) * damagePixelsPerUnit
         );
 
         if (x < 0 || x >= width || y < 0 || y >= height)

@@ -1,6 +1,7 @@
 
 using UnityEngine;
 
+[DisallowMultipleComponent]
 public class SlimeRepairInput : MonoBehaviour
 {
     [Header("Reference")]
@@ -11,9 +12,10 @@ public class SlimeRepairInput : MonoBehaviour
     public KeyCode repairKey = KeyCode.H;
 
     [Header("Vzdalenost pred hlavou")]
+    [Min(0f)]
     public float repairDistance = 0.6f;
 
-    void Start()
+    private void Awake()
     {
         if (snakeMovement == null)
             snakeMovement = GetComponent<SnakeMovement>();
@@ -22,35 +24,39 @@ public class SlimeRepairInput : MonoBehaviour
             snakeMovement = GetComponentInParent<SnakeMovement>();
     }
 
-    void Update()
+    private void Update()
     {
         if (leafDamage == null || snakeMovement == null)
             return;
 
-        if (Input.GetKeyDown(repairKey))
+        if (!Input.GetKeyDown(repairKey))
+            return;
+
+        TryRepair();
+    }
+
+    private void TryRepair()
+    {
+        if (!snakeMovement.HasPatch())
         {
-            if (!snakeMovement.HasPatch())
-            {
-                Debug.Log("Slimak nema zadnou ulozenou zaplatu!");
-                return;
-            }
-
-            // Pokladani zaplaty pred hlavu podle lokalni osy X.
-            Vector2 repairPosition =
-                (Vector2)transform.position +
-                (Vector2)transform.right * repairDistance;
-
-            bool repairSuccessful = leafDamage.Repair(repairPosition);
-
-            if (repairSuccessful)
-            {
-                snakeMovement.UsePatch();
-                Debug.Log("Zaplata byla uspesne pouzita!");
-            }
-            else
-            {
-                Debug.Log("Tady neni co opravovat. Zaplata zustava ulozena.");
-            }
+            Debug.Log("Slimak nema zadnou ulozenou zaplatu!", this);
+            return;
         }
+
+        Vector2 repairPosition =
+            (Vector2)transform.position +
+            (Vector2)transform.right * repairDistance;
+
+        bool repairSuccessful = leafDamage.Repair(repairPosition);
+
+        if (!repairSuccessful)
+        {
+            Debug.Log("Tady neni co opravovat. Zaplata zustava ulozena.", this);
+            return;
+        }
+
+        snakeMovement.UsePatch();
+
+        Debug.Log("Zaplata byla uspesne pouzita!", this);
     }
 }
